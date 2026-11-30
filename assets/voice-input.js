@@ -81,7 +81,7 @@ function enableVoiceInputs(root) {
   }
 }
 
-function bindDictation(button, status, onTranscript, wholeCard = false) {
+function bindDictation(button, status, onTranscript, wholeCard = false, onPreview) {
   const idleTitle = button.title;
   const caption = button.querySelector?.('[data-dictation-caption]');
   const showError = message => {
@@ -113,7 +113,9 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
       const recognition = new Recognition();
       recognition.lang = 'zh-CN';
       recognition.continuous = wholeCard;
+      recognition.interimResults = wholeCard && Boolean(onPreview);
       const phrases = [];
+      const transcriptFrom = segments => segments.filter(Boolean).join('，');
       const finish = () => {
         if (activeDictation?.recognition !== recognition) return false;
         activeDictation = null;
@@ -127,7 +129,7 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
       const deliver = () => {
         if (!finish()) return;
         try {
-          const transcript = phrases.filter(Boolean).join('，');
+          const transcript = transcriptFrom(phrases);
           if (!transcript) throw Error('没有识别到内容，请再试一次。');
           onTranscript(transcript);
         } catch (error) {
@@ -152,9 +154,14 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
       };
       recognition.onresult = event => {
         if (activeDictation?.recognition !== recognition) return;
+        const preview = phrases.slice();
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          phrases[i] = event.results[i][0].transcript.trim();
+          const result = event.results[i];
+          const text = result[0].transcript.trim();
+          preview[i] = text;
+          if (result.isFinal !== false) phrases[i] = text;
         }
+        onPreview?.(transcriptFrom(preview));
         if (!wholeCard) deliver();
       };
       recognition.onerror = event => {

@@ -3,14 +3,26 @@ const CARD_NUMBER = '[-−负+正]?(?:[0-9零〇一二两三四五六七八九�
 function parseCardSpeech(transcript, deck) {
   const text = transcript.normalize('NFKC').trim()
     .replace(/(\d),(?=\d{3}(?:\D|$))/g, '$1')
-    .replace(/\s+/g, '');
+    .replace(/\s+/g, '')
+    .replace(/(?<=每)(?:古|骨)(?=价|买|卖|售|报|分红|月|[零〇一二两三四五六七八九十百千万亿0-9])/g,'股')
+    .replace(/([零〇一二两三四五六七八九十百千万亿0-9])(?:古|骨)(?=[，,。；;]|$|变|拆|并)/g,'$1股')
+    .replace(/(?:月现留|月现流儿|月现金留)/g,'月现金流').replace(/没股(?=价|买价|卖价|[0-9零〇一二两三四五六七八九十])/g,'每股');
   const group = text.match(/小生意|小买卖|大买卖|大生意|额外支出|市场风云/)?.[0]
     ?.replace('小买卖','小生意').replace('大生意','大买卖');
   const compact = value => value.toUpperCase().replace(/[\s，,。.:：、·()（）]/g, '');
-  const spoken = compact(text).replace(/MYT(?:FOUR|FOR|四)(?:YOU|U)/g,'MYT4U').replace(/OK(?:FOUR|FOR|四)(?:YOU|U)/g,'OK4U').replace(/ON(?:TWO|TO|二)(?:YOU|U)/g,'ON2U').replace(/GRO(?:FOUR|FOR|四)US/g,'GRO4US');
+  const spoken = compact(text)
+    .replace(/MYT(?:4|FOUR|FOR|四)(?:YOU|优|U)/g,'MYT4U')
+    .replace(/OK(?:4|FOUR|FOR|四)(?:YOU|优|U)/g,'OK4U')
+    .replace(/ON(?:2|TWO|TO|二)(?:YOU|优|U)/g,'ON2U')
+    .replace(/GRO(?:4|FOUR|FOR|四)US/g,'GRO4US')
+    .replace(/(?:TWO|2|二)BIG/g,'2BIG');
   const amount = raw => {
     if (!raw) return undefined;
-    const value = speechNumber(raw.replace(/^−/,'-').replace(/^正/,''));
+    const expanded=raw.replace(/([亿万千百])([一二两三四五六七八九1-9])$/,(_,unit,digit)=>{
+      const next={亿:'千万',万:'千',千:'百',百:'十'};
+      return unit+digit+next[unit];
+    });
+    const value = speechNumber(expanded.replace(/^−/,'-').replace(/^正/,''));
     if (value === null || !Number.isFinite(Number(value)) || Math.abs(Number(value))>1e12) throw Error('金额没有听清，请核对识别文字。');
     return Number(value);
   };
@@ -30,7 +42,7 @@ function parseCardSpeech(transcript, deck) {
     .replace(/^(?:卡片名称|项目名称|资产名称|卡名|名称)[：:]/,'')
     .split(/[，,。；;：:]|总成本|总价|首付|贷款本金|每股|月净现金流|月现金流|每月|金额|花费|共计|支付|价值/)[0]
     .replace(/[$￥]?[-+]?\d+(?:\.\d+)?(?:美元|美金|元|块钱)?$/,'');
-  const price = read('每股买入价|每股出售价|每股报价|每股价格|每股买价|每股卖价|每股售价|买入价|卖出价|每股(?!每月|月|分红)|股价');
+  const price = read('每股买入价|每股出售价|每股报价|每股价格|每股价|每股买价|每股卖价|每股售价|买入价|卖出价|每股(?!每月|月|分红)|股价');
   const qty = read('买入股数|出售股数|股票数量|股数|数量')
     ?? amount(text.match(new RegExp('(?:买入|购买|卖出|出售)('+CARD_NUMBER+')股'))?.[1]);
   if(qty!==undefined&&(!Number.isSafeInteger(qty)||qty<=0))throw Error('股数需要是正整数。');
@@ -71,7 +83,7 @@ function parseCardSpeech(transcript, deck) {
   const cost=read('总成本|购买成本|总价|购入价|成本');
   const loan=read('附带贷款本金|抵押贷款本金|贷款本金|附带贷款|贷款|抵押|负债');
   const upfront=read('首付款|首付|首期|投入');
-  const flow=read('每月净现金流|每个月净现金流|月净现金流|每月现金流|月现金流|每月净收入');
+  const flow=read('每月净现金流|每个月净现金流|月净现金流|每月现金流|月现金流|每月净收入|每月净收益');
   const candidates=available.filter(card=>card.action==='buy'&&card.type!=='股票'&&spoken.includes(compact(titleOf(card))));
   const templates=candidates.filter(card=>(cost===undefined||cost===card.cost)&&(loan===undefined||loan===card.debt)
     &&(upfront===undefined||upfront===card.cost-card.debt)&&(flow===undefined||flow===card.flow));
