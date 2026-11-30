@@ -1,0 +1,129 @@
+let activeDictation = null;
+
+function speechNumber(transcript) {
+  const text = transcript.normalize('NFKC').replace(/[\s,，]/g, '')
+    .replace(/[。！？!?.]$/, '').replace(/(?:美元|美金|元|块钱|块|股|个|人|次|倍)$/, '')
+    .replace(/^负/, '-').replace(/^[+$￥]/, '');
+  if (/^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(text)) return text;
+
+  const digits = '零一二三四五六七八九';
+  const normalized = text.replace(/[〇两]/g, char => char === '两' ? '二' : '零')
+    .replace(/[零一二三四五六七八九]/g, char => digits.indexOf(char));
+  const match = normalized.match(/^(-?)([\d十百千万亿]*)(?:[点.]([0-9]+))?$/);
+  if (!match || (!match[2] && !match[3])) return null;
+
+  const units = {十:10, 百:100, 千:1000};
+  const groups = {万:10000, 亿:100000000};
+  let total = 0, section = 0, pending = '';
+  for (const char of match[2]) {
+    if (/\d/.test(char)) {
+      pending += char;
+    } else if (units[char]) {
+      section += (pending === '' ? 1 : Number(pending)) * units[char];
+      pending = '';
+    } else {
+      section += Number(pending);
+      total = char === '亿' ? (total + section) * groups[char] : total + section * groups[char];
+      section = 0;
+      pending = '';
+    }
+  }
+  return match[1] + (total + section + Number(pending)) + (match[3] ? '.' + match[3] : '');
+}
+
+function cancelDictation() {
+  if (!activeDictation) return;
+  const {recognition, finish} = activeDictation;
+  finish();
+  recognition.abort();
+}
+
+function enableVoiceInputs(root) {
+  for (const field of root.querySelectorAll('input:not([type]), input[type="text"], input[type="search"], input[type="number"], textarea')) {
+    if (field.readOnly || field.disabled) continue;
+    const label = field.closest('label');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'voice-field';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'alt voice-input';
+    button.textContent = '🎙';
+    const name = label?.textContent.trim() || field.placeholder || '当前字段';
+    button.title = '语音输入';
+    button.setAttribute('aria-label', '语音输入：' + name);
+    button.setAttribute('aria-pressed', 'false');
+    const status = document.createElement('small');
+    status.className = 'voice-input-status';
+    status.setAttribute('role', 'status');
+
+    const control = label || field;
+    control.before(wrapper);
+    wrapper.append(control, button, status);
+    button.addEventListener('click', () => {
+      status.textContent = '';
+      if (activeDictation?.field === field) {
+        cancelDictation();
+        return;
+      }
+      cancelDictation();
+
+      const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!Recognition) {
+        status.textContent = '当前浏览器不支持语音输入。';
+        return;
+      }
+      try {
+        const recognition = new Recognition();
+        recognition.lang = 'zh-CN';
+        const finish = () => {
+          if (activeDictation?.recognition !== recognition) return false;
+          activeDictation = null;
+          button.setAttribute('aria-pressed', 'false');
+          button.title = '语音输入';
+          status.textContent = '';
+          return true;
+        };
+        activeDictation = {field, recognition, finish};
+        recognition.onresult = event => {
+          if (!finish() || !field.isConnected || !root.open || field.hidden || wrapper.closest('[hidden]')) return;
+          const transcript = event.results[event.resultIndex][0].transcript.trim();
+          let value = transcript;
+          if (field.type === 'number') {
+            value = speechNumber(transcript);
+            if (value === null || !Number.isFinite(Number(value))) {
+              status.textContent = '没听出有效数字，请再说一次。';
+              return;
+            }
+          } else if (field.name === 'symbol') {
+            value = transcript.normalize('NFKC').replace(/[\s。！？.!?]/g, '');
+          }
+          if (field.maxLength >= 0) value = value.slice(0, field.maxLength);
+          field.value = value;
+          field.dispatchEvent(new Event('input', {bubbles:true}));
+          field.dispatchEvent(new Event('change', {bubbles:true}));
+        };
+        recognition.onerror = event => {
+          if (!finish()) return;
+          const messages = {
+            'not-allowed':'请允许此网页使用麦克风。',
+            'service-not-allowed':'浏览器的语音识别服务不可用。',
+            'audio-capture':'找不到可用的麦克风。',
+            'no-speech':'没有听到声音，请再试一次。',
+            network:'语音识别网络连接失败，请重试。'
+          };
+          status.textContent = messages[event.error] || '语音识别失败，请再试一次。';
+        };
+        recognition.onend = () => {
+          if (finish()) status.textContent = '没有识别到内容，请再试一次。';
+        };
+        button.setAttribute('aria-pressed', 'true');
+        button.title = '取消语音输入';
+        status.textContent = '正在听，再点一次可取消。';
+        recognition.start();
+      } catch {
+        if (activeDictation?.field === field) activeDictation.finish();
+        status.textContent = '无法启动语音输入，请检查麦克风权限。';
+      }
+    });
+  }
+}
