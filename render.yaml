@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: cashflow-banker
+    runtime: docker
+    plan: standard
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data
+    disk:
+      name: game-saves
+      mountPath: /data
+      sizeGB: 1

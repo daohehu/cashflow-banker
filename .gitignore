@@ -1,0 +1,11 @@
+outputs/
+work/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.sqlite3*
+.speech-filter-cache.json
+server/speech-filter-model/
+.DS_Store
