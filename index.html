@@ -30,6 +30,9 @@
 .card-voice .card-read-button[aria-pressed="true"]{background:#fff0f1;color:#a32d45}
 .card-voice textarea{width:100%;padding:9px;border:1px solid #dce2eb;border-radius:8px;font:inherit;resize:vertical}
 .card-voice .muted{margin:7px 0}
+#readCardStatus:not(:empty){display:block;margin:8px 0;padding:8px 10px;border-radius:7px;background:#e8eef9;color:#304264;line-height:1.45}
+#readCardStatus[data-state="error"]{background:#fff0ed;color:#8e2835}
+.card-voice details summary{cursor:pointer;color:#39547d;font-size:14px}
 
 
 .rat-pawn{display:block;aspect-ratio:1;object-fit:contain;padding:5%;border-radius:12px;background:transparent}
@@ -73,7 +76,7 @@
 }
 
 </style><input id="file" type="file" accept="application/json" hidden><main><section id="quickbar" class="quickbar" aria-label="常用操作"></section><section id="tabletop" class="tabletop" aria-label="全桌玩家概览"></section><div id="app"></div><p class="foot">英雄联盟素材 © Riot Games · 免费非官方同人作品，未经 Riot 赞助或认可。<br>免费静态版 · 自动保存在当前浏览器；换电脑请导出存档，再导入继续。金额为游戏美元。<br>已加入经典101共12种职业，支持继续添加玩家和自定义职业。原有三张实物卡数值保留。<br><span class="sources-note">职业参考：<a href="https://www.scribd.com/document/359935254/Cashflow-101-Professions" target="_blank" rel="noopener">经典职业卡扫描</a> · 头像：<a href="https://broadside2037.com/pfp" target="_blank" rel="noopener">Broadside CC0</a> · <a href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener">Adventurer / Lisa Wischofsky</a> · <a href="https://www.dicebear.com/styles/fun-emoji/" target="_blank" rel="noopener">Fun Emoji / Davis Uche</a> · <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji / Twitter</a>（后三者 CC BY 4.0）。清脆金币声：本项目原创。支付音效：<a href="https://opengameart.org/content/purchasing-sound-effect" target="_blank" rel="noopener">Spring Spring</a>（CC0） · <a href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">录音制作工具（仅制作阶段使用）</a></span> · 非官方辅助工具，实物卡为准。支持内圈记账；外圈与破产处置由桌面规则裁定。</p></main><dialog id="modal"></dialog><div id="toast" class="toast" hidden></div><div id="game-event" class="game-event" role="status" aria-live="polite" hidden></div>
-<script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js"></script><script src="./assets/card-dictation.js"></script><script>
+<script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js?v=1.1.0-2"></script><script src="./assets/card-dictation.js"></script><script>
 const KEY='cashflow-internet-local-v1',labels=['税金','住房抵押贷款/房租','教育贷款','购车贷款','信用卡支出','额外支出','其他支出'],debtLabels=['住房抵押贷款','教育贷款','购车贷款','信用卡','额外负债'];
 const professions=[{"name":"工程师","salary":4900,"savings":400,"child":250,"exp":[1050,750,60,140,120,50,1090],"debts":[75000,12000,7000,4000,1000],"role":"engineer","photo":true},{"name":"卡车司机","salary":2500,"savings":750,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[40000,0,4000,2000,1000],"role":"driver","photo":true},{"name":"机械师","salary":2000,"savings":400,"child":110,"exp":[360,300,0,60,60,50,450],"debts":[30000,0,3000,2000,1000],"role":"mechanic","photo":true},{"name":"医生","salary":13200,"savings":400,"child":640,"exp":[3420,1900,750,380,270,50,2880],"debts":[202000,150000,19000,9000,1000],"role":"doctor","photo":false},{"name":"律师","salary":7500,"savings":400,"child":380,"exp":[1830,1100,390,220,180,50,1650],"debts":[115000,78000,11000,6000,1000],"role":"lawyer","photo":false},{"name":"飞行员","salary":9500,"savings":400,"child":480,"exp":[2350,1330,0,300,660,50,2210],"debts":[143000,0,15000,22000,1000],"role":"pilot","photo":false},{"name":"企业经理","salary":4600,"savings":400,"child":240,"exp":[910,700,60,120,90,50,1000],"debts":[75000,12000,6000,3000,1000],"role":"manager","photo":false},{"name":"教师","salary":3300,"savings":400,"child":180,"exp":[630,500,60,100,90,50,760],"debts":[50000,12000,5000,3000,1000],"role":"teacher","photo":false},{"name":"护士","salary":3100,"savings":480,"child":170,"exp":[600,400,30,100,90,50,710],"debts":[47000,6000,5000,3000,1000],"role":"nurse","photo":false},{"name":"警察","salary":3000,"savings":520,"child":160,"exp":[580,400,0,100,60,50,690],"debts":[46000,0,5000,2000,1000],"role":"police","photo":false},{"name":"秘书","salary":2500,"savings":710,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[38000,0,4000,2000,1000],"role":"secretary","photo":false},{"name":"清洁工","salary":1600,"savings":560,"child":70,"exp":[280,200,0,60,60,50,300],"debts":[20000,0,4000,2000,1000],"role":"janitor","photo":false}];
 // Original game values in the same expense and debt order as the classic templates.
@@ -298,32 +301,35 @@ function assetForm(group='小生意'){
   open('抽卡快捷录入',`
     <div class="card-voice">
       <div class="card-voice-controls">
-        <button type="button" id="readCard" class="card-read-button" aria-pressed="false" title="语音读整张卡"><span class="voice-mic" aria-hidden="true"></span>念卡片</button>
-        <small id="readCardStatus" role="status"></small>
+        <button type="button" id="readCard" class="card-read-button" aria-pressed="false" title="语音读整张卡"><span class="voice-mic" aria-hidden="true"></span><span data-dictation-caption>念卡片</span></button>
       </div>
-      <p class="muted">先念卡片类别和名称，再念金额。念完再点一次，系统会填写表单供你核对。</p>
-      <div id="cardTranscriptBox" hidden>
-        <label for="cardTranscript">识别文字</label>
-        <textarea id="cardTranscript" rows="3" maxlength="3000"></textarea>
-        <button type="button" class="alt" id="parseCard">按修改后的文字填表</button>
-      </div>
+      <div id="readCardStatus" role="status" aria-live="polite"></div>
+      <p class="muted">先念卡片类别和名称，再念金额。念完点「结束朗读」，系统会填写表单供你核对。</p>
+      <details id="cardTranscriptBox">
+        <summary>输入或粘贴卡片内容</summary>
+        <label for="cardTranscript">卡片文字</label>
+        <textarea id="cardTranscript" rows="3" maxlength="3000" placeholder="例如：小生意，MYT4U，每股五美元，买入十股"></textarea>
+        <button type="button" class="alt" id="parseCard">按文字填表</button>
+      </details>
     </div>
     ${pickerHTML(group)}
     <button type="button" class="alt" onclick="assetEntryForm()">手动录入资产</button>
     <button type="button" class="alt" onclick="cashForm()">手动录入额外收支</button>`,null);
   const button=$('#readCard'),status=$('#readCardStatus'),transcriptField=$('#cardTranscript');
   const fill=()=>{
+    if(!transcriptField.value.trim())throw Error('请输入卡片类别、名称和金额。');
     if(state!==openedState||player()!==account)throw Error('当前账目已更新，请从玩家卡片重新进入。');
     fillSpokenCard(transcriptField.value);
   };
   bindDictation(button,status,transcript=>{
     if(!button.isConnected||!$('#modal').open)return;
     transcriptField.value=transcript.slice(0,3000);
-    $('#cardTranscriptBox').hidden=false;
+    $('#cardTranscriptBox').open=true;
     fill();
   },true);
   $('#parseCard').onclick=()=>{
-    try{fill()}catch(error){status.textContent=error.message}
+    cancelDictation();
+    try{fill()}catch(error){status.dataset.state='error';status.textContent=error.message}
   };
 }
 function fillSpokenCard(transcript){

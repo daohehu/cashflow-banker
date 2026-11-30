@@ -83,6 +83,11 @@ function enableVoiceInputs(root) {
 
 function bindDictation(button, status, onTranscript, wholeCard = false) {
   const idleTitle = button.title;
+  const caption = button.querySelector?.('[data-dictation-caption]');
+  const showError = message => {
+    status.dataset.state = 'error';
+    status.textContent = message;
+  };
   button.addEventListener('click', () => {
     if (activeDictation?.button === button) {
       if (wholeCard) {
@@ -94,9 +99,14 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
     }
     cancelDictation();
     status.textContent = '';
+    delete status.dataset.state;
+    if (window.isSecureContext === false) {
+      showError('当前网址无法使用麦克风。请用 HTTPS 网页或本机预览地址打开。');
+      return;
+    }
     const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!Recognition) {
-      status.textContent = '当前浏览器不支持语音输入。';
+      showError('当前浏览器不支持网页语音识别。');
       return;
     }
     try {
@@ -109,7 +119,9 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
         activeDictation = null;
         button.setAttribute('aria-pressed', 'false');
         button.title = idleTitle;
+        if (caption) caption.textContent = '念卡片';
         status.textContent = '';
+        delete status.dataset.state;
         return true;
       };
       const deliver = () => {
@@ -119,13 +131,14 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
           if (!transcript) throw Error('没有识别到内容，请再试一次。');
           onTranscript(transcript);
         } catch (error) {
-          status.textContent = error.message;
+          showError(error.message);
         }
       };
       let stopping = false;
       activeDictation = {button, recognition, finish, stop(){
         if (stopping) return;
         stopping = true;
+        if (caption) caption.textContent = '正在整理…';
         status.textContent = '正在整理卡片内容…';
         try {
           recognition.stop();
@@ -133,6 +146,10 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
           deliver();
         }
       }};
+      recognition.onstart = () => {
+        if (activeDictation?.recognition !== recognition || stopping) return;
+        status.textContent = wholeCard ? '正在听，读完点「结束朗读」。' : '正在听，再点一次可取消。';
+      };
       recognition.onresult = event => {
         if (activeDictation?.recognition !== recognition) return;
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -143,22 +160,23 @@ function bindDictation(button, status, onTranscript, wholeCard = false) {
       recognition.onerror = event => {
         if (!finish()) return;
         const messages = {
-          'not-allowed':'请允许此网页使用麦克风。',
+          'not-allowed':wholeCard?'浏览器未允许使用麦克风。请在地址栏左侧的网站设置中将麦克风设为「允许」，刷新页面后重试。':'浏览器未允许使用麦克风，请检查地址栏左侧的网站设置。',
           'service-not-allowed':'浏览器的语音识别服务不可用。',
           'audio-capture':'找不到可用的麦克风。',
           'no-speech':'没有听到声音，请再试一次。',
           network:'语音识别网络连接失败，请重试。'
         };
-        status.textContent = messages[event.error] || '语音识别失败，请再试一次。';
+        showError(messages[event.error] || '语音识别失败，请再试一次。');
       };
       recognition.onend = deliver;
       button.setAttribute('aria-pressed', 'true');
       button.title = wholeCard ? '结束朗读' : '取消语音输入';
-      status.textContent = wholeCard ? '正在听。读完后再点一次「念卡片」。' : '正在听，再点一次可取消。';
+      if (caption) caption.textContent = '结束朗读';
+      status.textContent = '正在连接麦克风…';
       recognition.start();
     } catch {
       if (activeDictation?.button === button) activeDictation.finish();
-      status.textContent = '无法启动语音输入，请检查麦克风权限。';
+      showError('无法启动语音输入，请检查浏览器和系统的麦克风权限。');
     }
   });
 }

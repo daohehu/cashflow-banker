@@ -9,7 +9,7 @@ for(let n=0;n<10000;n++)for(let k of tokens(n))assert.ok(manifest.clips[k],`${n}
 assert.equal(vm.runInContext("announcementTokens('薪水到账，1640美金。')[0]",context),'salary-full-1640');
 assert.deepEqual(JSON.parse(vm.runInContext("JSON.stringify(announcementTokens('转账成功，123.45美金。'))",context)),['transfer','n100','n23','dot','n4','n5','currency']);
 const html=fs.readFileSync('index.html','utf8');assert.ok(!html.includes('/api/'));assert.ok(!html.includes('127.0.0.1:8787'));assert.ok(!html.includes('cloud.js'));assert.ok(html.includes('导出存档')&&html.includes('导入存档'));
-for(let s of [...html.matchAll(/<script src="([^"]+)"/g)])assert.ok(fs.existsSync(s[1]));
+for(let s of [...html.matchAll(/<script src="([^"]+)"/g)])assert.ok(fs.existsSync(s[1].split('?')[0]));
 console.log('Static audio: integer, decimal, trillion, 10,000 values, common salary and no-server checks passed');
 // The generated JSON is precisely the current game, and the existing importer accepts it.
 let exportedBlob=null,exportedName=null;
