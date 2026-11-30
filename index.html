@@ -14,27 +14,66 @@
 .voice-field{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:6px;min-width:0}
 .voice-field:has(>#heroSearch[hidden]){display:none}
 .voice-field:has(>label)>button{margin-bottom:6px}
-.voice-field>.voice-input{min-width:42px;min-height:42px;padding:4px 8px;font-size:18px}
-.voice-field>.voice-input[aria-pressed="true"]{outline:2px solid currentColor}
+.voice-field>.voice-input{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid #dce2eb;border-radius:8px;background:#f6f8fc;color:#465773;filter:none}
+.voice-field>.voice-input:hover{background:#ebeff7;border-color:#c9d2e3;color:#2f4363}
+.voice-field>.voice-input:focus-visible{outline:2px solid #4266a6;outline-offset:2px}
+.voice-field>.voice-input[aria-pressed="true"]{background:#fff0f1;border-color:#e7b4be;color:#a32d45}
+.voice-mic{display:block;position:relative;width:18px;height:18px;background:linear-gradient(currentColor,currentColor) center bottom 1px / 7px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center bottom 2px / 1.5px 4px no-repeat}
+.voice-mic::before,.voice-mic::after{content:'';position:absolute;left:50%;transform:translateX(-50%);box-sizing:border-box}
+.voice-mic::before{top:0;width:6px;height:11px;border:1.5px solid currentColor;border-radius:4px}
+.voice-mic::after{top:6px;width:12px;height:8px;border:1.5px solid currentColor;border-top:0;border-radius:0 0 7px 7px}
 .voice-input-status{grid-column:1/-1;color:inherit}
 .voice-input-status:empty{margin:0;height:0}
+.card-voice{margin-bottom:16px;padding:12px 14px;border:1px solid #dce2eb;border-radius:10px;background:#f6f8fc}
+.card-voice-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card-voice .card-read-button{display:inline-flex;align-items:center;gap:7px;background:#e7edf8;color:#2f4363}
+.card-voice .card-read-button[aria-pressed="true"]{background:#fff0f1;color:#a32d45}
+.card-voice textarea{width:100%;padding:9px;border:1px solid #dce2eb;border-radius:8px;font:inherit;resize:vertical}
+.card-voice .muted{margin:7px 0}
 
-.rat-pawn{position:relative;display:block;aspect-ratio:1;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 34% 21%,#fff,var(--pawn-light) 83%)}
-.rat-pawn::before{content:'';position:absolute;left:19%;bottom:12%;width:64%;height:16%;border-radius:50%;background:var(--pawn-color);opacity:.16;filter:blur(3px)}
-.rat-pawn i{position:absolute;display:block}
-.rat-pawn .pawn-tail{left:9%;top:44%;width:38%;height:24%;border:3px solid var(--pawn-ink);border-right:0;border-bottom:0;border-radius:55% 55% 0 0;transform:rotate(-19deg)}
-.rat-pawn .pawn-body{left:25%;top:41%;width:59%;height:36%;border-radius:48% 53% 39% 42%;background:linear-gradient(155deg,var(--pawn-shine),var(--pawn-color) 44%,var(--pawn-ink));box-shadow:inset 0 1px 1px #ffffff69}
-.rat-pawn .pawn-head{left:54%;top:36%;width:37%;height:33%;border-radius:51% 78% 45% 42%;transform:rotate(12deg);background:linear-gradient(147deg,var(--pawn-shine),var(--pawn-color) 53%,var(--pawn-ink))}
-.rat-pawn .pawn-ear{left:54%;top:27%;width:22%;height:23%;border-radius:50%;background:var(--pawn-shine);border:3px solid var(--pawn-color);box-shadow:0 1px 2px #0003}
-.rat-pawn .pawn-eye{left:75%;top:47%;width:6%;height:6%;border-radius:50%;background:#151925;box-shadow:0 0 0 1px #ffffffb5}
-.rat-pawn .pawn-nose{left:86%;top:57%;width:8%;height:6%;border-radius:50%;background:var(--pawn-ink)}
+
+.rat-pawn{display:block;aspect-ratio:1;object-fit:contain;padding:5%;border-radius:12px;background:transparent}
 .portrait-option.style-rat{aspect-ratio:auto;padding:3px;text-align:center;background:#f4f6fa;color:#24334a}
 .portrait-option.style-rat .rat-pawn{width:100%}
 .portrait-option.style-rat .pawn-caption{display:block;padding:3px 0;font-size:12px}
 .player-tile.rat-skin,.player-tile.rat-skin.active{background:linear-gradient(155deg,var(--role-light),#fff 66%);border-color:var(--role)}
 .rat-skin .role-avatar{border-color:var(--role)}
-</style><input id="file" type="file" accept="application/json" hidden><main><section id="quickbar" class="quickbar" aria-label="常用操作"></section><section id="tabletop" class="tabletop" aria-label="全桌玩家概览"></section><nav id="players"></nav><div id="app"></div><p class="foot">英雄联盟素材 © Riot Games · 免费非官方同人作品，未经 Riot 赞助或认可。<br>免费静态版 · 自动保存在当前浏览器；换电脑请导出存档，再导入继续。金额为游戏美元。<br>已加入经典101共12种职业，支持继续添加玩家和自定义职业。原有三张实物卡数值保留。<br><span class="sources-note">职业参考：<a href="https://www.scribd.com/document/359935254/Cashflow-101-Professions" target="_blank" rel="noopener">经典职业卡扫描</a> · 头像：<a href="https://broadside2037.com/pfp" target="_blank" rel="noopener">Broadside CC0</a> · <a href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener">Adventurer / Lisa Wischofsky</a> · <a href="https://www.dicebear.com/styles/fun-emoji/" target="_blank" rel="noopener">Fun Emoji / Davis Uche</a> · <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji / Twitter</a>（后三者 CC BY 4.0）。清脆金币声：本项目原创。支付音效：<a href="https://opengameart.org/content/purchasing-sound-effect" target="_blank" rel="noopener">Spring Spring</a>（CC0） · <a href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">录音制作工具（仅制作阶段使用）</a></span> · 非官方辅助工具，实物卡为准。支持内圈记账；外圈与破产处置由桌面规则裁定。</p></main><dialog id="modal"></dialog><div id="toast" class="toast" hidden></div><div id="game-event" class="game-event" role="status" aria-live="polite" hidden></div>
-<script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js"></script><script>
+.quickbar .utility{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.quickbar .utility .add-player{background:#66d9ca;color:#133637;font-weight:700}
+.tile-metrics.cashflow-formula{grid-template-columns:repeat(3,minmax(0,1fr) auto) minmax(0,1.12fr);gap:4px;align-items:start;text-align:center}
+.cashflow-formula .formula-term{min-width:0;padding:4px 0}
+.cashflow-formula .formula-term span{font-size:11px}
+.cashflow-formula .formula-term b{display:block;font-size:13px;overflow-wrap:anywhere}
+.cashflow-formula .formula-sign{margin-top:3px;font-size:14px;font-weight:700}
+.cashflow-formula .formula-result{background:var(--role-light);color:var(--role);border-radius:6px;padding-inline:3px}
+.cashflow-formula .formula-result span,.cashflow-formula .formula-result b{color:inherit}
+.cashflow-formula .formula-result .negative{color:#ac3434}
+.hero-skin .cashflow-formula .formula-result{background:#302a24;color:#ffe49b}
+.hero-skin .cashflow-formula .formula-result .negative{color:#ffaaa9}
+.player-tile .tile-pay{position:relative;margin-top:12px}
+.player-menu-identity{display:flex;align-items:center;gap:15px;padding:14px;border-radius:13px;background:var(--role-light);border-left:4px solid var(--role);margin-bottom:16px}
+.player-menu-identity .cyber-avatar{width:66px;height:66px;flex:none}
+.player-menu-identity strong,.player-menu-identity small{display:block}
+.player-menu-identity small{margin-top:5px;color:#425370}
+.player-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0 16px}
+.player-menu-grid button{display:grid;gap:4px;text-align:left;min-height:65px;background:#f0f2f9;color:#25334f;border:1px solid #e3e7f2}
+.player-menu-grid button.primary{background:var(--role);border-color:var(--role);color:#fff}
+.player-menu-grid button:disabled{opacity:.48;cursor:default}
+.player-menu-grid button small{font-size:12px;color:inherit;font-weight:400}
+.player-menu-tools{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #e1e5ef;padding-top:13px}
+.dialog-account{display:block;width:100%;font-size:13px;color:#344e74;font-weight:700}
+#modal .account-details .grid{grid-template-columns:1fr}
+@media(max-width:720px){
+  body{min-width:0}
+  main{padding:10px}
+  .quickbar{position:static;grid-template-columns:1fr;gap:10px}
+  .quickbar .utility{justify-content:flex-start}
+  .player-grid{grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}
+  .player-menu-grid button{padding:10px}
+}
+
+</style><input id="file" type="file" accept="application/json" hidden><main><section id="quickbar" class="quickbar" aria-label="常用操作"></section><section id="tabletop" class="tabletop" aria-label="全桌玩家概览"></section><div id="app"></div><p class="foot">英雄联盟素材 © Riot Games · 免费非官方同人作品，未经 Riot 赞助或认可。<br>免费静态版 · 自动保存在当前浏览器；换电脑请导出存档，再导入继续。金额为游戏美元。<br>已加入经典101共12种职业，支持继续添加玩家和自定义职业。原有三张实物卡数值保留。<br><span class="sources-note">职业参考：<a href="https://www.scribd.com/document/359935254/Cashflow-101-Professions" target="_blank" rel="noopener">经典职业卡扫描</a> · 头像：<a href="https://broadside2037.com/pfp" target="_blank" rel="noopener">Broadside CC0</a> · <a href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener">Adventurer / Lisa Wischofsky</a> · <a href="https://www.dicebear.com/styles/fun-emoji/" target="_blank" rel="noopener">Fun Emoji / Davis Uche</a> · <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji / Twitter</a>（后三者 CC BY 4.0）。清脆金币声：本项目原创。支付音效：<a href="https://opengameart.org/content/purchasing-sound-effect" target="_blank" rel="noopener">Spring Spring</a>（CC0） · <a href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">录音制作工具（仅制作阶段使用）</a></span> · 非官方辅助工具，实物卡为准。支持内圈记账；外圈与破产处置由桌面规则裁定。</p></main><dialog id="modal"></dialog><div id="toast" class="toast" hidden></div><div id="game-event" class="game-event" role="status" aria-live="polite" hidden></div>
+<script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js"></script><script src="./assets/card-dictation.js"></script><script>
 const KEY='cashflow-internet-local-v1',labels=['税金','住房抵押贷款/房租','教育贷款','购车贷款','信用卡支出','额外支出','其他支出'],debtLabels=['住房抵押贷款','教育贷款','购车贷款','信用卡','额外负债'];
 const professions=[{"name":"工程师","salary":4900,"savings":400,"child":250,"exp":[1050,750,60,140,120,50,1090],"debts":[75000,12000,7000,4000,1000],"role":"engineer","photo":true},{"name":"卡车司机","salary":2500,"savings":750,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[40000,0,4000,2000,1000],"role":"driver","photo":true},{"name":"机械师","salary":2000,"savings":400,"child":110,"exp":[360,300,0,60,60,50,450],"debts":[30000,0,3000,2000,1000],"role":"mechanic","photo":true},{"name":"医生","salary":13200,"savings":400,"child":640,"exp":[3420,1900,750,380,270,50,2880],"debts":[202000,150000,19000,9000,1000],"role":"doctor","photo":false},{"name":"律师","salary":7500,"savings":400,"child":380,"exp":[1830,1100,390,220,180,50,1650],"debts":[115000,78000,11000,6000,1000],"role":"lawyer","photo":false},{"name":"飞行员","salary":9500,"savings":400,"child":480,"exp":[2350,1330,0,300,660,50,2210],"debts":[143000,0,15000,22000,1000],"role":"pilot","photo":false},{"name":"企业经理","salary":4600,"savings":400,"child":240,"exp":[910,700,60,120,90,50,1000],"debts":[75000,12000,6000,3000,1000],"role":"manager","photo":false},{"name":"教师","salary":3300,"savings":400,"child":180,"exp":[630,500,60,100,90,50,760],"debts":[50000,12000,5000,3000,1000],"role":"teacher","photo":false},{"name":"护士","salary":3100,"savings":480,"child":170,"exp":[600,400,30,100,90,50,710],"debts":[47000,6000,5000,3000,1000],"role":"nurse","photo":false},{"name":"警察","salary":3000,"savings":520,"child":160,"exp":[580,400,0,100,60,50,690],"debts":[46000,0,5000,2000,1000],"role":"police","photo":false},{"name":"秘书","salary":2500,"savings":710,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[38000,0,4000,2000,1000],"role":"secretary","photo":false},{"name":"清洁工","salary":1600,"savings":560,"child":70,"exp":[280,200,0,60,60,50,300],"debts":[20000,0,4000,2000,1000],"role":"janitor","photo":false}];
 // Original game values in the same expense and debt order as the classic templates.
@@ -63,23 +102,56 @@ function roleOf(p){let match=professions.find(t=>t.name===p.job);if(match)return
 function avatarId(p){if(PORTRAIT_IDS.includes(p.persona?.avatarId))return p.persona.avatarId;let index=Math.max(0,Object.keys(ROLE_STYLE).indexOf(roleOf(p)));return PORTRAIT_IDS[(index+(p.persona?.gender==='female'?12:0))%PORTRAIT_IDS.length]}
 const COIN_FOLEY="SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//OEwAAAAAAAAAAAAEluZm8AAAAPAAAAEAAADMAAHh4eHh4eLS0tLS0tPDw8PDw8S0tLS0tLWlpaWlpaWmlpaWlpaXh4eHh4eIeHh4eHh5aWlpaWlpalpaWlpaW0tLS0tLTDw8PDw8PS0tLS0tLS4eHh4eHh8PDw8PDw////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCvQAAAAAAAAzA6Ukn5wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//OExAAllDIxoUNAAQBm4CBgZxEREd93d3/rn/8J/////H//py5Yu9w7u9/uiIlf7/////6O9/7uiJWiIj/u7u6VwiIiO//u6IiIiIju7u7u6IiIiIju7u7u6IiIiIju7u7u6IiJX//8EBwAuC8+BQUFBQGgC4C4Nwbg3BuLi4uHgoKCgoKCgoKC4uLi4uLi4uLigoKCgoKCgoKC4uLi4uLi49VxySRySSRqIxmRSIBlGLdVruGxzAbWNTEFbN7c//OExBwu1CqWX5iYA3HPiqSAxSSjbC3AmBxbI23BsFiXCNA+iTrRXdZwmBzzYlyqFw6KJPIomZcKJExkzBgycLlAclABmA7KGZQpUUVE41naFpAWThv5Ay8wfI6VaNJS0FoVn9AWEUuXzA0J4iBuZo1JO60aSS2Zt/sbpnTYnCGEsRM3WXy1/////kHNyfTdN0C4t1uyl+kpB///uXVrV//V1nzNCgx7qQNPQhWNbOR7TS1FENCIxmxNBFGXEPZq//OExBMro+LqX49YAoJxHmOw/GSDPO2z0wS2IiDACOnh7od5oTxFuTUvQNUj5PVNDUiXLnlPEPiisnnGr5q04ciKQh8HSWfJEcHKWu12/z3jYOwzcOghjJhD9TLHt3xfuqPNJpQ4aGqRUaTsbNxFvh0fPyz+/LF3HDk29p/tmfmT051CvOoz037v+Y7n+v7Y+bQp9Meco3pM+23/88HIh0Tb9r7dSvR+hQIpd0pANQJHSsRBzq/VYfvnR4sVMtUs//OExBcrjDqyIcxYALo96uek62pc5FrabXdONiUfadecYNpCKBkfJQrAJBFHdJiGp7Kx3HjhdKqkHrWYkezWt0vc1UmtNUVqtvCTodbdyNN1bXrgknbi2yw2ThVRS4tJf9zaa3qDanLtdXfNRB81qok1OsdLLl3zxc1x/33f/Nf/9zNRu3smyDJ7qmDazzkVntbXwO1rL1SalUPNaSPc3/XDiUuqCvvx84HERahLAwyMsN7c8KAjBYu2DrxBUsOi//OExBsnLDqdgHjWfBerldYk1wwcYUjkTSxceyaoVpk0wLUjcgZq5lhs599rv9KXUy3292z+a4+K2y1m3Y1t/TT61HO3thH6bT33v3NQVi2XO1jumO70uphsXF3xTOe52X/HtiXcV22KueOWucg2IJxMD4PIMkUdrF6e2ndXtqLcrrpxRyKivY3b9n7dKFUF7tLkiVaFRYMrzlshp9Vq9e9duW6XCayx7Yz53DO79T+/r8KS/zvL1zWEa+p25yGJ//OExDEwFDqNgMIflE5wtwMonXfWZpnf+MCcUxUXYs0SxB2p5h541DFFAvEFwrjD/i4G1LJzKwM1pzjv4ZuFOklXlUS4vkZcspWaQLFC6pOxhd2sUo6rsRXJoW3M+rlbc3Krsn49c//VdV1LrMJqfQy/xq5Q8R4/wIJJF1Gi1+b/+PFzSkaPEg1Z4VozJDpCiP8sdHlX8fUb5YXulQDSjazZgJuKlwQqAxdvP6P/Ni15/8CIg+0stXsZByDohJiq//OExCMkdCKeQHoU3Fp9ZhRdQ/1LCxBIpByiwNCXgkLECY4VcdikNK7ysOiaDWsy8lTe6WMP1rPd1bLGUn0XRtHpbY6YizDKMynnnOrXXddO9Xet2br/7JMqxo2EgLwfNJIDolg3kje1XNZiApWcp5PVChpk6qnMQkhmSQC575QGDdDWA7ThdMj60RlpJZ81MUt5tPpwxPHO13NIJLu3Lzt9bNrgsvJ2vD+QUJ5yeFJBVAEcE6STRY9Heade40N///OExEQkPCaaSnmU3WjjOrodmm1VZz6nuo9d3RHrqY6HN03zWY1Hm7ENDnXOmmtShyt/od+a33/qacdmkQtCUG5KyMh4Yg3GsfZqGm6am2RNkdJqzVzjyXMoEWmamXVZfkYNIina9MjKXxdoyVFQWEuwsBcFccasvAIA+pIIQ2HllINV37ZyvbczLcLjDhgIjFgjg7OBIkKfRjK29qx2KQaUrIlFoe6C6GNPy99f8TnljJy8Pxp759RmDBFCceHd//OExGYm05K7FnmQ1I8Q7tJumJuWHMOLUflvDueys+8V1G9pN+n9fCf////////xKDFHAv2rA/h6fmVEy6yIuQGFagC5HM0SIHA2Dyx9JWJMqyIBWGRQjTaRdOJFJfh1LDTS0n/UqT2GxhJLylk45Sxk2SQaDSELCITESw0jMpotbm7KqlS0TTLJS5V1L8iKLmVX07B55xu0jpfD8rPzZv4dvrx9fjsRseX8M9mMy/z+6daPbO0fNoxyOejBIFhu//OExH0krDqqQkjPsCMLxscaqbPoqorKcjLaatKzUvmlSD0IqJtDD4Fj8IcCposLjRnGoauNslVaw90Vo5bdm9azTuraF37Xoz6ba5qV2tXkqk6QYj14rFpM1a6XWlyq0a7oa2MFJSJipE61SY/My/ZmFNsxfwzjLr//P9vb55EzRyY7st88TGXsO5//P/6U1hr/9vpaLJIrIg7guwJENxatj/Oi5AtyqKYYNNbFVigqZV0CBdsSrADxTBoqpYRy//OExJ0jo5aNpGDbsWmaK9liWWvPTM9Kw6UdMtoVoXe13uaXcL128nngag41WLRqWWZHOauVkDMNXskRVN+oeNwtwc5gmvVI4GVykYK5NjX7lN1JZD8+ff7xueVKcbl7p2ca//O68aU5Dy/X/8vp////+rWswImAiQ7QgEVkaK2//6XQ/1msoOUBxdH1IVjTUVGPLnYE/0Xo36t3almn1jR41O8/dimsWp/lXPWeOXMssaX6bUqmqszhKu2o9Ic5//OExMEiZCJwRHjlsRMivtJnIPxn7EujvSgYtIFEQep6+JFTavFAJVxUzWV2Pl8XrS3xG8toeGKhKNf7+1kvGu/2vRTtsxv1tp/3xvk+1SNNkX/ttVSo/1f/+ixldRmFOJ8GajVzuno5poOh0UKGiZaG3BlaIbCkwxBNpPJ1nYiVmis02NiNR9xdZVqv2Ld7LLXe1s7NX8seXauq2WeEpwpJdllKZytMT87WrUrTntbi9zxRZ+nRcmWNKgbUSv3b//OExOondBJdgMGbkTdvS3AqsJPUwDEbGkjjwmZyqeC8IzT3hLri01GwXFnFnJGmo6osaUnHpqyi0fTzLa2zzvVO8/2RZJknWyT9bdLot96lo///l5zgswtII8LY3LpdPdJ1F75kfUXjEutqTMS76qjIllpMQU1FqqqqIAj9BQKJhrMlWAkqwvUu53bm9Wqtn6Xev1TZf3n481l+91e2rNc1lcuJRa7xxCmArGzuh0HzILIISkAnDsAkdYjoyPUx//OExP8srCpAQMGbrDoT2A+w6PYDIyet86u2zXsrXWqs0truLt3Px7+XPMxTAZWu6dOLl13dgXPUMnr0lJLRMj/0m1oo0klPSWy0Uejr6La0W1JJdS6ST/8yNv9R8YUuhNgnR/fzeV35R4MG5SklrG+VlS1MIA4no8SVIMek9kejXzE1uDlX10+k3rz1maU+vZbYl0DzNHmaPVu6uZpdMrEEph6BYdwpJTaYTzcRUzZWL5quMikWiqWRyNxBPAbJ//OExPgq65IYBsMbHQnJVNrbVqi5KsPoVpyTV3ROXKJqJyRqAUbGazonWjWHHogx6LEgY9VNaLJHXn/Z5eWp0TtnZyn+yc2y2z/TbOVs5TU+N//+z5//3/+y2/921EkJPQo0qwacKljYomyRo0FlFiiqIkpMQU1FMy4xMDCqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq//OExP4sW5HAJHsM3aqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq";
 const RAT_PAWNS=[
-  ['red','红色','#b82e40','#fde6e9','#f46d75','#761826'],
-  ['black','黑色','#303643','#e9ebf0','#737a89','#151924'],
-  ['blue','蓝色','#245bab','#e5efff','#69a8f0','#153878'],
-  ['green','绿色','#267244','#e4f5e9','#77c886','#15482c'],
-  ['orange','橙色','#a44d12','#fff1e1','#ffad5c','#713204'],
-  ['purple','紫色','#6941a7','#f1e8fc','#b68df4','#41276c'],
-  ['pink','粉色','#a63c6e','#fce8f3','#f89ac5','#77234a'],
-  ['teal','青色','#126c72','#e2f6f5','#65d4d0','#10464c'],
-  ['gold','金色','#816000','#fff4cc','#f4c95a','#594000'],
-  ['silver','银灰','#576374','#edf1f5','#b7c1cf','#353e4f']
-].map(([key,name,color,light,shine,ink])=>({key:'rat-'+key,name,color,light,shine,ink}));
+  ['red','红色','#b82e40','#fde6e9'],
+  ['black','黑色','#303643','#e9ebf0'],
+  ['blue','蓝色','#245bab','#e5efff'],
+  ['green','绿色','#267244','#e4f5e9'],
+  ['orange','橙色','#a44d12','#fff1e1'],
+  ['purple','紫色','#6941a7','#f1e8fc'],
+  ['pink','粉色','#a63c6e','#fce8f3'],
+  ['teal','青色','#126c72','#e2f6f5'],
+  ['gold','金色','#816000','#fff4cc'],
+  ['silver','银灰','#576374','#edf1f5']
+].map(([key,name,color,light])=>({key:'rat-'+key,name,color,light}));
 const AVATAR_STYLES=[{id:'rat',name:'老鼠棋子',detail:RAT_PAWNS.length+' 种颜色'}, {id:'lol',name:'英雄联盟',detail:'173 位英雄 / 原画与完整台词 / 过滤纯音效'},{id:'cyber',name:'赛博朋克',detail:'霓虹未来 / 24 款'},{id:'campus',name:'甜美校园',detail:'柔和插画 / 12 款'},{id:'animal',name:'动物萌友',detail:'猫狗狐熊 / 12 款'},{id:'abstract',name:'抽象表情',detail:'搞怪趣脸 / 12 款'}];
 let avatarDraft=null;
 function avatarOptions(style){if(style==='rat')return RAT_PAWNS;if(style==='lol')return LOL_HEROES;if(style==='cyber')return PORTRAIT_IDS.map(id=>({key:'cyber-'+id,name:'赛博角色 '+id,src:PORTRAIT_DATA[id]}));return EXTRA_AVATARS[style]||[]}
 function avatarChoice(p){let style=AVATAR_STYLES.some(s=>s.id===p.persona?.avatarStyle)?p.persona.avatarStyle:'cyber',options=avatarOptions(style),key=p.persona?.avatarKey;let chosen=options.find(a=>a.key===key);if(!chosen&&style==='cyber')chosen=options.find(a=>a.key==='cyber-'+avatarId(p));if(!chosen){let index=Math.max(0,Object.keys(ROLE_STYLE).indexOf(roleOf(p)));chosen=options[index%options.length]}return{...chosen,style}}
+const RAT_PAWN_IMAGE='./assets/rat-pawn-mascot.png';
+const ratPawnPreviews=new Map();
+function tintRatPawn(img){
+  const pawn=RAT_PAWNS.find(option=>option.key===img.dataset.pawn);
+  if(!pawn||pawn.key==='rat-blue')return;
+  if(!ratPawnPreviews.has(pawn.key)){
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;
+    canvas.height=img.naturalHeight;
+    const context=canvas.getContext('2d');
+    if(!context)return;
+    context.drawImage(img,0,0);
+    try{
+      const pixels=context.getImageData(0,0,canvas.width,canvas.height);
+      const tint=pawn.color.slice(1).match(/../g).map(hex=>parseInt(hex,16));
+      for(let i=0;i<pixels.data.length;i+=4){
+        const [red,green,blue,alpha]=pixels.data.subarray(i,i+4);
+        const coverage=Math.max(0,Math.min(1,(blue-Math.max(red,green)-12)/32));
+        if(!alpha||!coverage)continue;
+        const shade=(red*.2+green*.5+blue*.3)/67;
+        for(let channel=0;channel<3;channel++){
+          const original=pixels.data[i+channel];
+          pixels.data[i+channel]=original+(Math.min(255,tint[channel]*shade)-original)*coverage;
+        }
+      }
+      context.putImageData(pixels,0,0);
+      ratPawnPreviews.set(pawn.key,canvas.toDataURL());
+    }catch{return}
+  }
+  img.onload=null;
+  img.src=ratPawnPreviews.get(pawn.key);
+}
 function ratPawnHTML(a,portrait=false){
-  return `<span class="${portrait?'cyber-avatar ':''}rat-pawn" role="img" aria-label="${esc(a.name)}老鼠棋子" style="--pawn-color:${a.color};--pawn-light:${a.light};--pawn-shine:${a.shine};--pawn-ink:${a.ink}"><i class="pawn-tail"></i><i class="pawn-body"></i><i class="pawn-head"></i><i class="pawn-ear"></i><i class="pawn-eye"></i><i class="pawn-nose"></i></span>`;
+  const preview=ratPawnPreviews.get(a.key);
+  return `<img class="${portrait?'cyber-avatar ':''}rat-pawn" src="${preview||RAT_PAWN_IMAGE}" alt="${esc(a.name)}老鼠棋子" data-pawn="${a.key}" width="70" height="70" ${preview?'':'onload="tintRatPawn(this)"'}>`;
 }
 function avatarSVG(p){let a=avatarChoice(p);if(a.style==='rat')return ratPawnHTML(a,true);return `<img class="cyber-avatar style-${a.style}" src="${a.src}" alt="${esc(p.job)} · ${esc(AVATAR_STYLES.find(s=>s.id===a.style).name)}头像" width="70" height="70">`}
 function avatarGalleryHTML(style,key){return avatarOptions(style).map(a=>`<label class="portrait-option style-${style}" data-search="${esc((a.name+' '+(a.title||'')+' '+(a.id||'')).toLowerCase())}"><input type="radio" name="avatarKey" value="${a.key}" ${key===a.key?'checked':''} onchange="refreshAvatarDraft();if(avatarDraft.style==='lol')previewPersona(avatarDraft.id)">${style==='rat'?ratPawnHTML(a)+`<span class="pawn-caption">${esc(a.name)}</span>`:`<img loading="lazy" src="${a.src}" alt="${esc(a.name)}">${style==='lol'?`<span>${esc(a.name)}</span>`:''}`}</label>`).join('')}
@@ -146,7 +218,7 @@ for(const p of changed){let old=prior.get(p.id),a=calc(old),b=calc(p);if(b.passi
 let delta=actor&&prior.has(actor.id)?Math.round((actor.cash-prior.get(actor.id).cash)*100)/100:0,kind=/玩家转账/.test(text)?'trade':/拆分/.test(text)?'split':/购入/.test(text)?'buy':delta<0?'pay':'coin',spoken='',name=actor?.name||'银行';
 if(/玩家转账/.test(text)){let from=changed.find(p=>p.cash<prior.get(p.id).cash),to=changed.find(p=>p.cash>prior.get(p.id).cash);if(from&&to){let amount=prior.get(from.id).cash-from.cash;spoken=`转账成功，${moneyForSpeech(amount)}美金。`;showCelebration('转账完成',`${from.name} → ${to.name} · ${money(amount)}`)}}else if(/薪水日结算/.test(text)){spoken=`${delta>=0?'薪水到账':'薪水日支付'}，${moneyForSpeech(delta)}美金。`;showCelebration(delta>=0?'薪水到账':'薪水日支付',`${name} · ${money(Math.abs(delta))}`)}else if(/购入/.test(text)){spoken=`投资买入成功，支付${moneyForSpeech(delta)}美金。`;showCelebration('投资已成交',`${name} · 支付 ${money(Math.abs(delta))}`)}else if(/出售/.test(text)){spoken=`出售成交，${delta>=0?'到账':'补付'}${moneyForSpeech(delta)}美金。`;showCelebration('出售已成交',`${name} · ${delta>=0?'到账':'补付'} ${money(Math.abs(delta))}`)}else if(/拆分/.test(text)){spoken='股票拆分完成，总成本不变。';showCelebration('持仓已更新','股票数量已调整，总成本不变')}else{spoken=delta===0?'记账完成。':`${delta<0?'支付成功':'收款到账'}，${moneyForSpeech(delta)}美金。`;if(delta!==0)showCelebration(delta<0?'支付完成':'现金到账',`${name} · ${money(Math.abs(delta))}`)}
 let sound=gameSound(kind);if(milestone){let m=milestone;showCelebration(m.title,m.p.name+' · '+m.detail,'level');spoken+='恭喜'+m.p.name+'，'+m.title}voiceToken++;notifyBanker(spoken,sound).catch(()=>{})}catch{}}
-function previewBanker(){let p=player();if(!p)return;notifyBanker(`${calc(p).flow>=0?'薪水到账':'薪水日支付'}，${moneyForSpeech(calc(p).flow)}美金。`,gameSound(calc(p).flow>=0?'coin':'pay'),true).catch(()=>{})}
+function previewBanker(){let p=player();if(!p){notifyBanker('薪水到账，100美金。',gameSound('coin'),true).catch(()=>{});return}notifyBanker(`${calc(p).flow>=0?'薪水到账':'薪水日支付'}，${moneyForSpeech(calc(p).flow)}美金。`,gameSound(calc(p).flow>=0?'coin':'pay'),true).catch(()=>{})}
 
 function toggleEffects(){experience.effects=!experience.effects;saveExperience();if(experience.effects){unlockAudio();gameSound('coin')}renderQuickbar()}
 const NEURAL_VOICES=[
@@ -166,14 +238,20 @@ function naturalVoice(p){let explicit=NEURAL_VOICES.find(v=>v.id===p.persona?.vo
 function stopNaturalVoice(){neuralSequence++;neuralAbort?.abort();neuralAbort=null;try{neuralPlaying?.stop()}catch{}neuralPlaying=null}
 async function checkNeuralService(show=false){return checkRecordedVoice(show)}
 async function speakGame(p,text,force=false,channel='role'){return playRecordedVoice(p,text,force,channel)}
-function soundSettings(){let p=player();if(!p)return;open('音效、预录到账播报与角色台词',`<div class="notice"><strong id="neuralState" data-ready="${neuralReady?'yes':'no'}">${neuralReady?'预录语音已就绪':'预录语音待加载'}</strong><p>交易：清脆金币 / 支付音效，加统一晓晓女声报金额。角色：只在点选玩家卡片或下拉切换玩家时，说自己的职业信条。</p><button class="alt" type="button" onclick="checkNeuralService(true)">检查录音文件</button> <button class="alt" type="button" onclick="previewBanker()">试听金币＋女声到账</button></div><label>金币、支付与交易音效<select name="effects"><option value="on" ${experience.effects?'selected':''}>开启（非人声音效）</option><option value="off" ${!experience.effects?'selected':''}>关闭</option></select></label><label>交易统一女声播报<select name="voice"><option value="on" ${experience.voice?'selected':''}>开启 · 晓晓女声</option><option value="off" ${!experience.voice?'selected':''}>关闭</option></select></label><label>切换角色时播放职业台词<select name="roleVoice"><option value="on" ${experience.roleVoice?'selected':''}>开启 · 角色专属声线</option><option value="off" ${!experience.roleVoice?'selected':''}>关闭</option></select></label>${input('volume','音量（0 到 100）',Math.round(experience.volume*100),'min="0" max="100" step="1"')}<label>提示动画<select name="motion"><option value="on" ${experience.motion?'selected':''}>开启</option><option value="off" ${!experience.motion?'selected':''}>减少动画</option></select></label><p class="muted">人声不念“叮”。金币声为原创清脆金属音效；金额和职业台词使用网站预录MP3，离线拼接金额，无需本机服务或在线语音接口。交易播报优先，不会与角色台词重叠。</p>`,d=>{experience.effects=d.get('effects')==='on';experience.voice=d.get('voice')==='on';experience.roleVoice=d.get('roleVoice')==='on';experience.motion=d.get('motion')==='on';experience.volume=num(d,'volume')/100;saveExperience();if(!experience.voice&&!experience.roleVoice){voiceToken++;bankerEvent++;bankerBusy=false;pendingRole=null;stopNaturalVoice()}$('#modal').close();render()});$('#form .dialog-save').textContent='保存声音设置';checkNeuralService()}
+function soundSettings(){open('音效、预录到账播报与角色台词',`<div class="notice"><strong id="neuralState" data-ready="${neuralReady?'yes':'no'}">${neuralReady?'预录语音已就绪':'预录语音待加载'}</strong><p>交易：清脆金币 / 支付音效，加统一晓晓女声报金额。角色：只在点选玩家卡片时，说自己的职业信条。</p><button class="alt" type="button" onclick="checkNeuralService(true)">检查录音文件</button> <button class="alt" type="button" onclick="previewBanker()">试听金币＋女声到账</button></div><label>金币、支付与交易音效<select name="effects"><option value="on" ${experience.effects?'selected':''}>开启（非人声音效）</option><option value="off" ${!experience.effects?'selected':''}>关闭</option></select></label><label>交易统一女声播报<select name="voice"><option value="on" ${experience.voice?'selected':''}>开启 · 晓晓女声</option><option value="off" ${!experience.voice?'selected':''}>关闭</option></select></label><label>切换角色时播放职业台词<select name="roleVoice"><option value="on" ${experience.roleVoice?'selected':''}>开启 · 角色专属声线</option><option value="off" ${!experience.roleVoice?'selected':''}>关闭</option></select></label>${input('volume','音量（0 到 100）',Math.round(experience.volume*100),'min="0" max="100" step="1"')}<label>提示动画<select name="motion"><option value="on" ${experience.motion?'selected':''}>开启</option><option value="off" ${!experience.motion?'selected':''}>减少动画</option></select></label><p class="muted">人声不念“叮”。金币声为原创清脆金属音效；金额和职业台词使用网站预录MP3，离线拼接金额，无需本机服务或在线语音接口。交易播报优先，不会与角色台词重叠。</p>`,d=>{experience.effects=d.get('effects')==='on';experience.voice=d.get('voice')==='on';experience.roleVoice=d.get('roleVoice')==='on';experience.motion=d.get('motion')==='on';experience.volume=num(d,'volume')/100;saveExperience();if(!experience.voice&&!experience.roleVoice){voiceToken++;bankerEvent++;bankerBusy=false;pendingRole=null;stopNaturalVoice()}$('#modal').close();render()},{account:null});$('#form .dialog-save').textContent='保存声音设置';checkNeuralService()}
 
 if(typeof document.addEventListener==='function')document.addEventListener('pointerdown',()=>unlockAudio(),{passive:true});
 
 function addPhotoPlayers(initial=false){const add=()=>{for(const t of professions.filter(t=>t.photo)){if(state.players.some(p=>p.job===t.name))continue;const p={id:crypto.randomUUID(),name:t.name,job:t.name,salary:t.salary,startingSavings:t.savings,cash:t.savings+t.salary-sum(t.exp),child:t.child,exp:[...t.exp],debts:[...t.debts],children:0,loan:0,assets:[],paydays:0};state.players.push(p);state.logs.unshift({time:new Date().toLocaleString('zh-CN'),player:p.name,text:'按实物职业卡建账，开局现金 = 储蓄 + 一次月现金流：'+money(p.cash)});if(!state.active)state.active=p.id}};if(initial){add();persist()}else commit('加入实物卡玩家（已存在同职业则跳过）',add)}
 function toast(s){$('#toast').textContent=s;$('#toast').hidden=false;setTimeout(()=>$('#toast').hidden=true,3500)}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('保存失败：请立即导出备份')}render()}
-function commit(text,fn){let snapshot=JSON.stringify({players:state.players,active:state.active,logs:state.logs});try{fn();state.history.push(snapshot);if(state.history.length>60)state.history.shift();state.logs.unshift({time:new Date().toLocaleString('zh-CN'),player:player()?.name||'银行',text});persist();$('#modal').close();experienceAfter(JSON.parse(snapshot),text)}catch(e){Object.assign(state,JSON.parse(snapshot));gameSound('error');toast(e.message)}}
+function commit(text,fn){let snapshot=JSON.stringify({players:state.players,active:state.active,logs:state.logs});try{fn();state.history.push(snapshot);if(state.history.length>60)state.history.shift();state.logs.unshift({time:new Date().toLocaleString('zh-CN'),player:player()?.name||'银行',text});persist();$('#modal').close();experienceAfter(JSON.parse(snapshot),text)}catch(e){
+  if(JSON.stringify({players:state.players,active:state.active,logs:state.logs})!==snapshot)Object.assign(state,JSON.parse(snapshot));
+  const error=$('#modal').open&&$('#error');
+  if(error)error.textContent=e.message;
+  else toast(e.message);
+  gameSound('error');
+}}
 function debit(p,n){if(p.cash+1e-6<n)throw Error('现金不足，请先办理银行贷款或调整交易');p.cash=Math.round((p.cash-n)*100)/100}
 function undo(){if(!state.history.length)return toast('暂无可撤销记录');if(!confirm('撤销最近一次操作？'))return;voiceToken++;bankerEvent++;bankerBusy=false;pendingRole=null;clearTimeout(roleSelectTimer);stopNaturalVoice();if($('#game-event'))$('#game-event').hidden=true;Object.assign(state,JSON.parse(state.history.pop()));persist()}
 function row(a,b,total=false){return `<div class="row ${total?'total':''}"><span>${esc(a)}</span><span>${money(b)}</span></div>`}
@@ -215,27 +293,151 @@ function ratProgress(p,c=calc(p)){let ratio=c.expenses>0?c.passive/c.expenses*10
 const CARD_GROUPS=['小生意','大买卖','市场风云','额外支出'];
 function pickerHTML(group='小生意',selected=''){return `<div class="deck-picker"><label>抽到哪类卡<select id="deckGroup" onchange="changeDeck(this.value)">${CARD_GROUPS.map(g=>`<option ${g===group?'selected':''}>${g}</option>`).join('')}</select></label><label>选择卡片<select id="deckCard" onchange="loadDeckCard(this.value)"><option value="">请选择（或手动录入）</option>${CARD_DECK.filter(c=>c.group===group).map(c=>`<option value="${c.id}" ${c.id===selected?'selected':''}>${esc(c.name)}${c.modern?' · 现代扩展':c.photo?' · 实物已核对':' · 经典版参考'}</option>`).join('')}</select></label><p class="muted">选择卡片后核对金额，确认才入账。现代扩展采用游戏模拟数值。<a href="${CARD_SOURCE}" target="_blank" rel="noopener">经典牌资料</a></p></div>`}
 function changeDeck(group){assetForm(group)}
-function assetForm(group='小生意'){open('抽卡快捷录入',`${pickerHTML(group)}<p>选中卡片后自动打开对应操作并填入金额；可继续核对修改。</p><button type="button" class="alt" onclick="assetEntryForm()">手动录入资产</button> <button type="button" class="alt" onclick="cashForm()">手动录入额外收支</button>`,()=>{throw Error('请先在下拉列表中选择卡片，或使用手动录入')})}
-function decoratePicker(c){$('#form').insertAdjacentHTML('afterbegin',pickerHTML(c.group,c.id)+`<div class="notice">${esc(c.name)} · ${c.modern?'现代扩展 · 游戏模拟数值':c.photo?'以你们提供的实物卡为准':'经典版资料，确认前请核对实物金额'}。</div>`)}
+function assetForm(group='小生意'){
+  const account=player(),openedState=state;
+  open('抽卡快捷录入',`
+    <div class="card-voice">
+      <div class="card-voice-controls">
+        <button type="button" id="readCard" class="card-read-button" aria-pressed="false" title="语音读整张卡"><span class="voice-mic" aria-hidden="true"></span>念卡片</button>
+        <small id="readCardStatus" role="status"></small>
+      </div>
+      <p class="muted">先念卡片类别和名称，再念金额。念完再点一次，系统会填写表单供你核对。</p>
+      <div id="cardTranscriptBox" hidden>
+        <label for="cardTranscript">识别文字</label>
+        <textarea id="cardTranscript" rows="3" maxlength="3000"></textarea>
+        <button type="button" class="alt" id="parseCard">按修改后的文字填表</button>
+      </div>
+    </div>
+    ${pickerHTML(group)}
+    <button type="button" class="alt" onclick="assetEntryForm()">手动录入资产</button>
+    <button type="button" class="alt" onclick="cashForm()">手动录入额外收支</button>`,null);
+  const button=$('#readCard'),status=$('#readCardStatus'),transcriptField=$('#cardTranscript');
+  const fill=()=>{
+    if(state!==openedState||player()!==account)throw Error('当前账目已更新，请从玩家卡片重新进入。');
+    fillSpokenCard(transcriptField.value);
+  };
+  bindDictation(button,status,transcript=>{
+    if(!button.isConnected||!$('#modal').open)return;
+    transcriptField.value=transcript.slice(0,3000);
+    $('#cardTranscriptBox').hidden=false;
+    fill();
+  },true);
+  $('#parseCard').onclick=()=>{
+    try{fill()}catch(error){status.textContent=error.message}
+  };
+}
+function fillSpokenCard(transcript){
+  const card=parseCardSpeech(transcript,CARD_DECK);
+  if(card.action==='pension')loadDeckCard(card.id);
+  else if(card.action==='split'||card.action==='sell'){
+    card.voice=true;
+    marketCardForm(card);
+  }else if(card.action==='expense'){
+    cashForm();
+    const fields=$('#form').elements;
+    fields.note.value=card.name.slice(0,100);
+    fields.direction.value='out';
+    fields.amount.value=card.amount;
+    $('#error').insertAdjacentHTML('afterend',pickerHTML(card.group));
+  }else{
+    assetEntryForm();
+    const fields=$('#form').elements;
+    fields.name.value=card.name.slice(0,80);
+    fields.type.value=card.type;
+    fields.symbol.value=card.symbol||'';
+    fields.qty.value=card.type==='股票'?(card.qty??''):0;
+    fields.price.value=card.price??1;
+    fields.dividend.value=card.type==='股票'?(card.dividend??''):0;
+    fields.cost.value=card.cost??'';
+    fields.debt.value=card.type==='股票'?0:(card.debt??'');
+    fields.flow.value=card.type==='股票'?0:(card.flow??'');
+    stockFields(card.type);
+    $('#error').insertAdjacentHTML('afterend',pickerHTML(card.group));
+  }
+  $('#form').dataset.pendingTrade='true';
+  $('#error').insertAdjacentHTML('afterend',`<details class="notice"><summary>语音已填表，请核对卡片与金额</summary><p>${esc(transcript)}</p></details>`);
+}
+function decoratePicker(c){$('#error').insertAdjacentHTML('afterend',pickerHTML(c.group,c.id)+`<div class="notice">${esc(c.name)} · ${c.modern?'现代扩展 · 游戏模拟数值':c.photo?'以你们提供的实物卡为准':'经典版资料，确认前请核对实物金额'}。</div>`)}
 function loadDeckCard(id){let c=CARD_DECK.find(c=>c.id===id);if(!c)return;if(c.action==='pension')return pensionForm(c);if(c.action==='buy'){assetEntryForm();let f=$('#form').elements;f.name.value=c.assetName||c.name;f.type.value=c.type;f.symbol.value=c.symbol||'';f.qty.value=c.type==='股票'?1:0;f.price.value=c.price||1;f.dividend.value=c.dividend||0;f.cost.value=c.cost||0;f.debt.value=c.debt||0;f.flow.value=c.flow||0;stockFields(c.type);$('#form').dataset.pendingTrade='true';decoratePicker(c)}else if(c.action==='expense'){cashForm();let f=$('#form').elements;f.note.value=c.name;f.direction.value='out';f.amount.value=c.amount;$('#form').dataset.pendingTrade='true';decoratePicker(c)}else marketCardForm(c)}
-function marketHoldings(c){let matches=[];for(const p of state.players)for(const a of p.assets)if(a.qty>0&&((a.symbol||'').toUpperCase()===c.symbol||a.name.toUpperCase().includes(c.symbol)))matches.push({p,a});return matches}
-function marketCardForm(c){let holdings=marketHoldings(c);open(esc(c.name),`${pickerHTML(c.group,c.id)}<p>${c.action==='split'?'选定持仓后进入拆股确认；此时不交易。其他玩家持仓也可在此逐笔办理，同一张事件卡不要重复办理同一笔持仓。':'按本次卡片报价出售；每位持有人自行选择卖出股数。股票报价不改变原来的买入成本。'}</p>${holdings.length?`<label>选择玩家与持仓<select name="holding">${holdings.map((h,i)=>`<option value="${i}">${esc(h.p.name)} · ${esc(h.a.name)} · ${h.a.qty} 股</option>`).join('')}</select></label>`:'<p class="danger">全桌未找到 '+esc(c.symbol)+' 持仓。可先在投资资产中编辑股票代码后重试。</p>'}`,d=>{let h=holdings[Number(d.get('holding'))];if(!h)throw Error('没有可操作的持仓');state.active=h.p.id;persist();if(c.action==='split'){splitForm(h.a.id);$('#form').elements.from.value=c.from;$('#form').elements.to.value=c.to}else{sellForm(h.a.id);$('#form').elements.price.value=c.price;salePreview(h.a.id)}});$('#form .dialog-save').textContent='填入操作表单'}
-function renderQuickbar(){let p=player();$('#quickbar').hidden=!p;if(!p)return;let c=calc(p);$('#quickbar').innerHTML=`<div class="brand">${logoSVG()}<div><b>现金流银行家</b><small>GAME NIGHT</small></div></div><div class="control-deck"><div class="quickbar-context"><div class="operator"><label for="quick-player">操作玩家</label><select id="quick-player" onchange="selectPlayer(this.value)">${state.players.map(x=>`<option value="${x.id}" ${x.id===p.id?'selected':''}>${esc(x.name)} · ${esc(x.job)}</option>`).join('')}</select></div><div class="utility"><button type="button" onclick="toggleEffects()" aria-pressed="${experience.effects}">音效 ${experience.effects?'开':'关'}</button><button type="button" onclick="soundSettings()">声音设置</button><button type="button" onclick="backup()">导出存档</button><button type="button" onclick="$('#file').click()">导入存档</button></div></div><div class="actions"><button class="pay-primary" onclick="payday()">${c.flow>=0?'领取薪水':'薪水日支付'} ${money(Math.abs(c.flow))}</button><button class="buy-action" onclick="assetForm()">机会卡 / 买资产</button><button onclick="transferForm()">玩家转账</button><button onclick="cashForm()">额外收支</button><button onclick="loanForm()">借款 / 还债</button><button onclick="eventForm()">生活事件</button><button onclick="undo()">撤销</button></div></div>`}
-function renderTabletop(){$('#tabletop').innerHTML=`<div class="tabletop-head"><div><h2>全桌资金一览</h2><small>所有玩家实时显示 · 点击卡片查看详细账目</small></div><button onclick="transferForm()" ${state.players.length<2?'disabled':''}>玩家转账 / 消息费</button></div><div class="player-grid">${state.players.map(p=>{let c=calc(p),hero=avatarChoice(p),style=hero.style==='rat'?hero:ROLE_STYLE[roleOf(p)];return `<article style="--role:${style.color};--role-light:${style.light}" class="player-tile ${hero.style==='lol'?'hero-skin':hero.style==='rat'?'rat-skin':''} ${p.id===state.active?'active':''}">${hero.style==='lol'?`<img class="hero-backdrop" src="${hero.splash}" alt="" loading="lazy">`:''}<button class="tile-select" onclick="selectPlayer('${p.id}')" aria-pressed="${p.id===state.active}"><div class="role-head"><div class="role-avatar">${avatarSVG(p)}</div><div class="tile-name"><span>${esc(p.name)}</span><small>${esc(p.job)}${['lol','rat'].includes(hero.style)?' · '+esc(hero.name):''}</small></div></div><small>手头现金</small><strong class="tile-cash">${money(p.cash)}</strong><div class="tile-metrics"><div><span>月现金流</span><b class="${c.flow<0?'negative':''}">${money(c.flow)}</b></div><div><span>非工资收入</span><b>${money(c.passive)}</b></div><div><span>总支出</span><b>${money(c.expenses)}</b></div><div><span>银行贷款</span><b>${money(p.loan)}</b></div></div><span class="tile-hint">${p.id===state.active?'当前查看中':'查看详细账目'}</span></button><div class="tile-buttons"><button class="tile-pay" onclick="payday('${p.id}')">${c.flow>=0?'领取薪水':'薪水日支付'} ${money(Math.abs(c.flow))}</button><button class="role-settings" onclick="personaForm('${p.id}')">头像 / 台词</button></div>${ratProgress(p,c)}</article>`}).join('')}</div>`}
+function marketHoldings(c){let matches=[];const p=player();for(const a of p.assets)if(a.qty>0&&((a.symbol||'').toUpperCase()===c.symbol||a.name.toUpperCase().includes(c.symbol)))matches.push({p,a});return matches}
+function marketCardForm(c){let holdings=marketHoldings(c);open(esc(c.name),`${pickerHTML(c.group,c.id)}<p>${c.action==='split'?'选定持仓后进入拆股确认；此时不交易。同一张事件卡请对每笔持仓办理一次。':'按本次卡片报价出售；每位持有人自行选择卖出股数。股票报价不改变原来的买入成本。'}</p>${holdings.length?`<label>选择当前玩家的持仓<select name="holding">${holdings.map((h,i)=>`<option value="${i}">${esc(h.p.name)} · ${esc(h.a.name)} · ${h.a.qty} 股</option>`).join('')}</select></label>`:'<p class="danger">这位玩家未持有 '+esc(c.symbol)+' 持仓。可先在投资资产中编辑股票代码后重试。</p>'}`,d=>{let h=holdings[Number(d.get('holding'))];if(!h)throw Error('没有可操作的持仓');if(c.action==='split'){splitForm(h.a.id);$('#form').elements.from.value=c.from;$('#form').elements.to.value=c.to}else{sellForm(h.a.id);$('#form').elements.price.value=c.price;if(c.voice)$('#form').elements.qty.value=c.qty??'';salePreview(h.a.id)}});$('#form .dialog-save').textContent='填入操作表单'}
+function renderQuickbar(){
+  $('#quickbar').innerHTML=`<div class="brand">${logoSVG()}<div><b>现金流银行家</b><small>v1.1.0</small></div></div>
+    <div class="utility">
+      <button class="add-player" type="button" onclick="setup()">＋ 添加玩家</button>
+      <button type="button" onclick="undo()" ${state.history?.length?'':'disabled'}>撤销上一步</button>
+      <button type="button" onclick="showBankLog()">银行流水</button>
+      <button type="button" onclick="soundSettings()">声音设置</button>
+      <button type="button" onclick="backup()">导出存档</button>
+      <button type="button" onclick="$('#file').click()">导入存档</button>
+      <button type="button" onclick="newLocalGame()">新游戏</button>
+      ${professions.some(t=>t.photo&&!state.players.some(p=>p.job===t.name))?'<button type="button" onclick="addPhotoPlayers()">加入实物卡玩家</button>':''}
+    </div>`;
+}
+function renderTabletop(){$('#tabletop').innerHTML=`<div class="tabletop-head"><div><h2>全桌资金一览</h2><small>点卡片办理业务；到薪水日时结算月现金流</small></div></div><div class="player-grid">${state.players.map(p=>{let c=calc(p),hero=avatarChoice(p),style=hero.style==='rat'?hero:ROLE_STYLE[roleOf(p)];return `<article style="--role:${style.color};--role-light:${style.light}" class="player-tile ${hero.style==='lol'?'hero-skin':hero.style==='rat'?'rat-skin':''} ${p.id===state.active?'active':''}">${hero.style==='lol'?`<img class="hero-backdrop" src="${hero.splash}" alt="" loading="lazy">`:''}<button class="tile-select" data-player-id="${esc(p.id)}" onclick="playerMenu(this.dataset.playerId)" title="打开操作菜单" aria-haspopup="dialog"><div class="role-head"><div class="role-avatar">${avatarSVG(p)}</div><div class="tile-name"><span>${esc(p.name)}</span><small>${esc(p.job)}${['lol','rat'].includes(hero.style)?' · '+esc(hero.name):''}</small></div></div><small>手头现金</small><strong class="tile-cash">${money(p.cash)}</strong><div class="tile-metrics cashflow-formula">
+  <div class="formula-term"><span>工资收入</span><b>${money(p.salary)}</b></div>
+  <span class="formula-sign" aria-label="加">+</span>
+  <div class="formula-term"><span>非工资收入</span><b>${money(c.passive)}</b></div>
+  <span class="formula-sign" aria-label="减">−</span>
+  <div class="formula-term"><span>总支出</span><b>${money(c.expenses)}</b></div>
+  <span class="formula-sign" aria-label="等于">=</span>
+  <div class="formula-term formula-result"><span>月现金流</span><b class="${c.flow<0?'negative':''}">${money(c.flow)}</b></div>
+</div></button><button type="button" class="tile-pay" data-player-id="${esc(p.id)}" onclick="payday(this.dataset.playerId)" aria-haspopup="dialog">${c.flow<0?'支付月现金流':c.flow===0?'结算月现金流':'领取月现金流'} · ${money(Math.abs(c.flow))}</button>${ratProgress(p,c)}</article>`}).join('')}</div>`}
 function transferQuote(fromId,toId,amount){let from=state.players.find(p=>p.id===fromId),to=state.players.find(p=>p.id===toId);if(!from||!to)throw Error('请选择付款和收款玩家');if(from.id===to.id)throw Error('付款和收款不能是同一位玩家');if(!Number.isFinite(amount)||amount<=0||amount>1e12||Math.abs(amount*100-Math.round(amount*100))>0.0001)throw Error('请输入大于 0 的金额，最多两位小数');let cents=Math.round(amount*100);if(Math.round(from.cash*100)<cents)throw Error('付款玩家现金不足，请先借款或调整金额');return{from,to,amount:cents/100,fromAfter:(Math.round(from.cash*100)-cents)/100,toAfter:(Math.round(to.cash*100)+cents)/100}}
-function transferPreview(){let f=$('#form').elements;try{let q=transferQuote(f.from.value,f.to.value,Number(f.amount.value));$('#transferPreview').innerHTML=`<strong>${esc(q.from.name)} 支付给 ${esc(q.to.name)} ${money(q.amount)}</strong>${row(q.from.name+' 转账后现金',q.fromAfter)}${row(q.to.name+' 转账后现金',q.toAfter)}`}catch(e){$('#transferPreview').textContent=e.message}}
-function transferForm(){if(state.players.length<2)return toast('至少需要两位玩家才能转账');let from=player()||state.players[0],to=state.players.find(p=>p.id!==from.id);const options=id=>state.players.map(p=>`<option value="${p.id}" ${p.id===id?'selected':''}>${esc(p.name)} · ${esc(p.job)} · 现金 ${money(p.cash)}</option>`).join('');open('玩家转账 / 消息买卖',`<label>付款玩家<select name="from">${options(from.id)}</select></label><label>收款玩家<select name="to">${options(to.id)}</select></label>${input('amount','转账金额',0,'min="0.01" step="0.01"')}<label>原因 / 消息名称<input name="note" required maxlength="100" placeholder="例如 购买 MYT4U 股票消息，消息费"></label><div id="transferPreview" class="notice" aria-live="polite"></div><p class="muted">确认后同时扣款和收款，全桌流水记录双方与原因。这笔是玩家之间的一次性现金转账；机会卡对应的资产购买仍需单独录入。是否允许转让消息，以你们的实物卡为准。</p>`,d=>{let q=transferQuote(d.get('from'),d.get('to'),num(d,'amount')),note=txt(d,'note');commit('玩家转账：'+q.from.name+' 支付给 '+q.to.name+' '+money(q.amount)+' · '+note,()=>{q.from.cash=q.fromAfter;q.to.cash=q.toAfter})});$('#form').oninput=transferPreview;$('#form').onchange=transferPreview;transferPreview()}
-function render(){let p=player();renderQuickbar();renderTabletop();$('#players').innerHTML=state.players.map(p=>`<button class="player ${p.id===state.active?'active':''}" onclick="selectPlayer('${p.id}')">${esc(p.name)} · ${esc(p.job)}</button>`).join('')+`<button class="alt" onclick="backup()">导出存档</button><button class="alt" onclick="$('#file').click()">导入存档</button><button class="alt" onclick="newLocalGame()">新游戏</button><button class="alt" onclick="setup()">＋ 添加玩家</button><button class="alt" onclick="undo()">撤销上一步</button><button class="alt" onclick="addPhotoPlayers()">加入照片中的三位玩家</button>`;if(!p){$('#app').innerHTML=`<div class="card empty"><span class="pill">今晚，交给银行家算账</span><h1 style="margin:20px">少一点计算，多一点好交易。</h1><p class="muted">选择职业，建立第一份财务报表。每一笔交易都有记录。</p><button onclick="setup()">添加第一位玩家</button></div>`;return}let c=calc(p);$('#app').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><div><h2 style="margin:0">${esc(p.name)} 的财务台</h2><p class="muted">${esc(p.job)} · 已领薪 ${p.paydays} 次 · 子女 ${p.children}/3</p></div><button class="alt" onclick="setup(true)">核对 / 修正基础卡</button></div><div class="stats"><div class="stat"><small>手头现金</small><b>${money(p.cash)}</b></div><div class="stat"><small>月现金流 / 薪水日领取</small><b class="${c.flow<0?'negative':''}">${money(c.flow)}</b></div><div class="stat"><small>非工资收入</small><b>${money(c.passive)}</b></div><div class="stat"><small>总支出</small><b>${money(c.expenses)}</b></div></div><div class="notice"><strong>${c.passive>c.expenses?'已满足跳出老鼠圈的收入条件！':c.flow<0?'银行提示：月现金流为负，请检查偿付能力。':'银行审计：账目已自动汇总。'}</strong><br><span>非工资收入覆盖率 ${c.expenses?Math.round(c.passive/c.expenses*100):0}% · 跳圈要求非工资收入严格大于总支出。</span><progress max="100" value="${c.expenses?Math.max(0,c.passive/c.expenses*100):0}"></progress></div><div class="card"><h2>银行柜台</h2><div class="actions"><button onclick="payday()">领取薪水</button><button onclick="transferForm()">玩家转账 / 消息费</button><button onclick="assetForm()">录入机会卡 / 买资产</button><button class="alt" onclick="cashForm()">额外支出 / 收款</button><button class="alt" onclick="loanForm()">借款 / 还债</button><button class="alt" onclick="eventForm()">生子 / 慈善 / 失业</button><button class="alt" onclick="cashForm(true)">现金盘点</button></div><p class="muted">抽到实物卡后录入数据，确认后入账。买卖不会立即发放月收入；薪水日统一结算。</p></div><div class="grid"><section><div class="card"><h2>损益表 <small>每月</small></h2>${row('工资',p.salary)}${row('利息',c.interest)}${row('股利',c.dividends)}${row('房地产 / 企业',c.real)}${c.pensionIncome?row('养老保险领取',c.pensionIncome):''}${row('总收入',c.income,true)}<h3>支出</h3>${labels.map((s,i)=>row(s,p.exp[i])).join('')}${row('孩子支出',p.child*p.children)}${c.pensionPremium?row('养老保险缴费',c.pensionPremium):''}${row('银行贷款利息（10% / 月）',p.loan*.1)}${row('总支出',c.expenses,true)}${row('月现金流',c.flow,true)}${(p.pensions||[]).map((n,i)=>{const remaining=pensionRemaining(p,n);return `<p class="muted">养老保险第 ${i+1} 份 · ${remaining?'还需缴费 '+remaining+' 次':'领取中 · 每月 '+money(PENSION.benefit)}</p>`}).join('')}</div></section><section><div class="card"><h2>资产负债表 <small>游戏记账口径</small></h2>${row('现金',p.cash)}${row('储蓄（开局已发放，不重复计入现金）',p.startingSavings||0)}${p.assets.map(a=>row(a.name+' · 账面成本',a.cost)).join('')}${row('总资产（不含自住房等原始消费品）',c.assets,true)}<h3>负债本金</h3>${debtLabels.map((s,i)=>row(s,p.debts[i])).join('')}${row('银行贷款',p.loan)}${p.assets.filter(a=>a.debt).map(a=>row(a.name+' · 抵押 / 借款',a.debt)).join('')}${row('总负债',c.debt,true)}${row('账面净额（不代表市场净值）',c.assets-c.debt,true)}</div><div class="card"><h2>投资资产 <small>${p.assets.length} 项</small></h2>${p.assets.length?p.assets.map(a=>`<div class="asset"><strong>${esc(a.name)}</strong> <span class="pill">${esc(a.type)}</span><p class="muted">月现金流 ${money(a.flow)} · 债务 ${money(a.debt)}${a.qty?' · '+a.qty+' 股 · 每股成本 '+money(a.cost/a.qty):''}${a.symbol?' · 代码 '+esc(a.symbol):''}</p><button class="alt" onclick="sellForm('${a.id}')">出售</button><button class="alt" onclick="editAssetForm('${a.id}')">编辑资产 / 股数</button>${a.qty?`<button class="alt" onclick="splitForm('${a.id}')">股票拆分</button>`:''}</div>`).join(''):'<p class="muted">从第一笔机会开始，建立你的非工资收入。</p>'}</div></section></div><div class="card"><h2>银行流水 <small>全桌 · ${state.logs.length} 笔</small></h2><div class="log">${state.logs.map(l=>`<div class="row"><div><strong>${esc(l.player)}</strong> · ${esc(l.text)}<br><small>${esc(l.time)}</small></div></div>`).join('')}</div></div>`}
-function open(title,body,fn){
+function transferPreview(fromId){let f=$('#form').elements;try{let q=transferQuote(fromId,f.to.value,Number(f.amount.value));$('#transferPreview').innerHTML=`<strong>${esc(q.from.name)} 支付给 ${esc(q.to.name)} ${money(q.amount)}</strong>${row(q.from.name+' 转账后现金',q.fromAfter)}${row(q.to.name+' 转账后现金',q.toAfter)}`}catch(e){$('#transferPreview').textContent=e.message}}
+function transferForm(){if(state.players.length<2)return toast('至少需要两位玩家才能转账');let from=player()||state.players[0],to=state.players.find(p=>p.id!==from.id);const options=id=>state.players.filter(p=>p.id!==from.id).map(p=>`<option value="${esc(p.id)}" ${p.id===id?'selected':''}>${esc(p.name)} · ${esc(p.job)} · 现金 ${money(p.cash)}</option>`).join('');open('玩家转账 / 消息买卖',`<label>付款玩家<input value="${esc(from.name)} · ${esc(from.job)}" readonly></label><label>收款玩家<select name="to">${options(to.id)}</select></label>${input('amount','转账金额',0,'min="0.01" step="0.01"')}<label>原因 / 消息名称<input name="note" required maxlength="100" placeholder="例如 购买 MYT4U 股票消息，消息费"></label><div id="transferPreview" class="notice" aria-live="polite"></div><p class="muted">确认后同时扣款和收款，全桌流水记录双方与原因。这笔是玩家之间的一次性现金转账；机会卡对应的资产购买仍需单独录入。是否允许转让消息，以你们的实物卡为准。</p>`,d=>{let q=transferQuote(from.id,d.get('to'),num(d,'amount')),note=txt(d,'note');commit('玩家转账：'+q.from.name+' 支付给 '+q.to.name+' '+money(q.amount)+' · '+note,()=>{q.from.cash=q.fromAfter;q.to.cash=q.toAfter})});$('#form').oninput=()=>transferPreview(from.id);$('#form').onchange=()=>transferPreview(from.id);transferPreview(from.id)}
+function playerMenu(id){
+  const p=state.players.find(account=>account.id===id);
+  if(!p)return toast('找不到这位玩家，请重新选择。');
+  selectPlayer(p.id);
+  const avatar=avatarChoice(p),style=avatar.style==='rat'?avatar:ROLE_STYLE[roleOf(p)];
+  open(esc(p.name)+' 的操作菜单',`
+    <div style="--role:${style.color};--role-light:${style.light}">
+      <div class="player-menu-identity">${avatarSVG(p)}<div><strong>${esc(p.job)}</strong><small>现金 ${money(p.cash)} · 已结算 ${p.paydays} 次</small></div></div>
+      <div class="player-menu-grid">
+        <button type="button" class="primary" onclick="assetForm()"><strong>机会卡 / 买资产</strong><small>小生意、大买卖、股票和市场风云</small></button>
+        <button type="button" onclick="transferForm()" ${state.players.length<2?'disabled':''}><strong>玩家转账</strong><small>从这位玩家付款</small></button>
+        <button type="button" onclick="cashForm()"><strong>额外收支</strong><small>录入一次性支出或收款</small></button>
+        <button type="button" onclick="loanForm()"><strong>借款 / 还债</strong><small>银行贷款与原始债务</small></button>
+        <button type="button" onclick="eventForm()"><strong>生活事件</strong><small>生子、慈善、失业</small></button>
+      </div>
+      <div class="player-menu-tools">
+        <button type="button" class="alt" onclick="showAccount()">财务表 / 持仓</button>
+        <button type="button" class="alt" onclick="cashForm(true)">现金盘点</button>
+        <button type="button" class="alt" onclick="setup(true)">修正职业卡</button>
+        <button type="button" class="alt" data-player-id="${esc(p.id)}" onclick="personaForm(this.dataset.playerId)">头像 / 台词</button>
+      </div>
+    </div>`,null,{account:p,menu:true});
+}
+function showAccount(){
+  const p=player(),c=calc(p);
+  open('财务表 / 持仓',`<div class="account-details">
+    <p class="muted">已结算 ${p.paydays} 次 · 子女 ${p.children}/3</p>
+    <div class="grid"><section><div class="card"><h2>损益表 <small>每月</small></h2>${row('工资',p.salary)}${row('利息',c.interest)}${row('股利',c.dividends)}${row('房地产 / 企业',c.real)}${c.pensionIncome?row('养老保险领取',c.pensionIncome):''}${row('总收入',c.income,true)}<h3>支出</h3>${labels.map((s,i)=>row(s,p.exp[i])).join('')}${row('孩子支出',p.child*p.children)}${c.pensionPremium?row('养老保险缴费',c.pensionPremium):''}${row('银行贷款利息（10% / 月）',p.loan*.1)}${row('总支出',c.expenses,true)}${row('月现金流',c.flow,true)}${(p.pensions||[]).map((n,i)=>{const remaining=pensionRemaining(p,n);return `<p class="muted">养老保险第 ${i+1} 份 · ${remaining?'还需缴费 '+remaining+' 次':'领取中 · 每月 '+money(PENSION.benefit)}</p>`}).join('')}</div></section><section><div class="card"><h2>资产负债表 <small>游戏记账口径</small></h2>${row('现金',p.cash)}${row('储蓄（开局已发放，不重复计入现金）',p.startingSavings||0)}${p.assets.map(a=>row(a.name+' · 账面成本',a.cost)).join('')}${row('总资产（不含自住房等原始消费品）',c.assets,true)}<h3>负债本金</h3>${debtLabels.map((s,i)=>row(s,p.debts[i])).join('')}${row('银行贷款',p.loan)}${p.assets.filter(a=>a.debt).map(a=>row(a.name+' · 抵押 / 借款',a.debt)).join('')}${row('总负债',c.debt,true)}${row('账面净额（不代表市场净值）',c.assets-c.debt,true)}</div><div class="card"><h2>投资资产 <small>${p.assets.length} 项</small></h2>${p.assets.length?p.assets.map(a=>`<div class="asset"><strong>${esc(a.name)}</strong> <span class="pill">${esc(a.type)}</span><p class="muted">月现金流 ${money(a.flow)} · 债务 ${money(a.debt)}${a.qty?' · '+a.qty+' 股 · 每股成本 '+money(a.cost/a.qty):''}${a.symbol?' · 代码 '+esc(a.symbol):''}</p><button type="button" class="alt" data-asset-id="${esc(a.id)}" onclick="sellForm(this.dataset.assetId)">出售</button><button type="button" class="alt" data-asset-id="${esc(a.id)}" onclick="editAssetForm(this.dataset.assetId)">编辑资产 / 股数</button>${a.qty?`<button type="button" class="alt" data-asset-id="${esc(a.id)}" onclick="splitForm(this.dataset.assetId)">股票拆分</button>`:''}</div>`).join(''):'<p class="muted">从第一笔机会开始，建立你的非工资收入。</p>'}</div></section></div></div>`,null);
+}
+function showBankLog(){
+  open('银行流水',`<div class="card"><p class="muted">全桌 · ${state.logs.length} 笔</p><div class="log">${state.logs.map(l=>`<div class="row"><div><strong>${esc(l.player)}</strong> · ${esc(l.text)}<br><small>${esc(l.time)}</small></div></div>`).join('')}</div></div>`,null,{account:null});
+}
+function render(){
+  renderQuickbar();
+  renderTabletop();
+  $('#app').innerHTML=state.players.length?'':'<div class="card empty"><p class="muted">点击顶部的「添加玩家」，建立第一份财务表。</p></div>';
+}
+function open(title,body,fn,{account=player(),menu=false}={}){
   cancelDictation();
   const modal=$('#modal');
+  const openedState=state;
+  const accountChanged=()=>account&&(state!==openedState||state.active!==account.id);
+  const staleMessage='当前账目已更新，请关闭表单后从玩家卡片重新办理。';
   modal.innerHTML=`<form id="form">
     <div class="dialoghead form-toolbar">
       <h2>${title}</h2>
       <div class="dialog-actions">
-        <button type="submit" class="dialog-save">确认入账</button>
+        ${fn?'<button type="submit" class="dialog-save">确认入账</button>':''}
+        ${account&&!menu?'<button type="button" class="alt dialog-back">返回操作菜单</button>':''}
         <button type="button" class="alt dialog-close">关闭</button>
       </div>
+      ${account&&!menu?`<span class="dialog-account">办理玩家 · ${esc(account.name)} · ${esc(account.job)}</span>`:''}
     </div>
     <p id="error" class="danger" role="alert"></p>
     ${body}
@@ -244,22 +446,37 @@ function open(title,body,fn){
   const values=()=>JSON.stringify([...new FormData(form)]);
   let initialValues;
   queueMicrotask(()=>{initialValues=values()});
-  const close=()=>{
+  const close=(back=false)=>{
     const hasDraft=form.dataset.pendingTrade==='true'||(initialValues!==undefined&&values()!==initialValues);
     if(hasDraft&&!confirm('这笔操作还未保存。确定放弃并关闭吗？'))return;
-    modal.close();
+    if(back)playerMenu(account.id);
+    else modal.close();
   };
-  form.querySelector('.dialog-close').onclick=close;
+  form.querySelector('.dialog-close').onclick=()=>close();
+  const backButton=form.querySelector('.dialog-back');
+  if(backButton)backButton.onclick=()=>close(true);
   modal.oncancel=event=>{event.preventDefault();close()};
+  const blockStaleAction=event=>{
+    if(!accountChanged()||!event.target.closest('[onclick],[onchange]'))return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    $('#error').textContent=menu?'当前账目已更新，请关闭菜单后重新点玩家卡片。':staleMessage;
+  };
+  form.addEventListener('click',blockStaleAction,true);
+  form.addEventListener('change',blockStaleAction,true);
   form.onsubmit=event=>{
     event.preventDefault();
-    try{fn(new FormData(form))}catch(err){$('#error').textContent=err.message}
+    if(!fn)return;
+    try{
+      if(accountChanged())throw Error(staleMessage);
+      fn(new FormData(form));
+    }catch(err){$('#error').textContent=err.message}
   };
   enableVoiceInputs(modal);
   modal.showModal();
 }
 function input(name,label,value=0,opts='min="0" step="0.01"'){return `<label>${label}<input name="${name}" type="number" value="${value}" required ${opts}></label>`}function num(d,k){let n=Number(d.get(k));if(!Number.isFinite(n)||Math.abs(n)>1e12)throw Error('金额无效');return n}function txt(d,k){let v=String(d.get(k)||'').trim();if(!v)throw Error('请填写名称或说明');return v}
-function setup(edit=false){let p=player(),template=edit?p:professions[0];open(edit?'核对职业卡':'建立玩家账户',`${edit?'':`<label>您的职业<select id="job" onchange="fillJob(this.value)">${professions.map((x,i)=>`<option value="${i}">${x.name}${x.modern?' · 现代扩展':x.photo?' · 实物卡已核对':' · 经典101参考'}</option>`).join('')}<option value="custom">自定义职业</option></select></label>`}<div id="professionPreview" class="profession-preview">${avatarSVG({job:edit?p.job:template.name,persona:edit?p.persona:{}})}<div><strong>${esc(edit?p.job:template.name)}</strong><small>${professionSource(edit?p.job:template.name)}</small></div></div><label>角色性别<select name="roleGender" onchange="refreshProfessionPreview()"><option value="male" ${edit&&p.persona?.gender==='female'?'':'selected'}>男</option><option value="female" ${edit&&p.persona?.gender==='female'?'selected':''}>女</option></select></label><label>玩家姓名<input name="name" value="${edit?esc(p.name):''}" maxlength="40" required></label><label>职业名称<input name="jobname" value="${esc(edit?p.job:template.name)}" maxlength="40" required></label><div class="fields">${input('salary','工资',template.salary)}${input('interest','利息',edit?(p.baseInterest||0):0)}${input('dividends','股利',edit?(p.baseDividends||0):0)}${input('real','房地产',edit?(p.baseReal||0):0)}${input('savings',edit?'当前现金（修正不补发开局薪水）':'储蓄',edit?p.cash:template.savings)}${input('child','每个孩子支出',template.child)}</div><h3>支出（每月）</h3><div class="fields">${labels.map((l,i)=>input('e'+i,l,template.exp[i])).join('')}</div><h3>负债（本金）</h3><div class="fields">${debtLabels.map((l,i)=>input('d'+i,l,template.debts[i])).join('')}</div>${edit?'':'<label>开局领款方式<select name="start"><option value="flow">101 经典：储蓄 + 一次月现金流</option><option value="saving">仅储蓄（按你们的版本）</option></select></label>'}<p class="muted">工程师、卡车司机、机械师使用你们提供的实物卡数值；经典101参考职业可按实物卡修正。现代扩展职业的工资、支出和负债采用游戏模拟数值。教育贷款、购车贷款在支出区为每月付款，在负债区为未还本金。</p>`,d=>{let exp=labels.map((_,i)=>num(d,'e'+i)),debts=debtLabels.map((_,i)=>num(d,'d'+i));commit(edit?'修正基础职业资料':'建账并发放开局现金',()=>{if(edit){Object.assign(p,{persona:{...p.persona,gender:d.get('roleGender')||'male'},name:txt(d,'name'),job:txt(d,'jobname'),baseInterest:num(d,'interest'),baseDividends:num(d,'dividends'),baseReal:num(d,'real'),salary:num(d,'salary'),cash:num(d,'savings'),child:num(d,'child'),exp,debts})}else{let salary=num(d,'salary'),cash=num(d,'savings')+(d.get('start')==='flow'?salary+num(d,'interest')+num(d,'dividends')+num(d,'real')-sum(exp):0);if(cash<0)throw Error('开局现金不能为负');let n={id:crypto.randomUUID(),persona:{gender:d.get('roleGender')||'male'},name:txt(d,'name'),job:txt(d,'jobname'),baseInterest:num(d,'interest'),baseDividends:num(d,'dividends'),baseReal:num(d,'real'),startingSavings:num(d,'savings'),salary,cash,child:num(d,'child'),exp,debts,children:0,loan:0,assets:[],paydays:0};state.players.push(n);state.active=n.id}})})}
+function setup(edit=false){let p=player(),template=edit?p:professions[0];open(edit?'核对职业卡':'建立玩家账户',`${edit?'':`<label>您的职业<select id="job" onchange="fillJob(this.value)">${professions.map((x,i)=>`<option value="${i}">${x.name}${x.modern?' · 现代扩展':x.photo?' · 实物卡已核对':' · 经典101参考'}</option>`).join('')}<option value="custom">自定义职业</option></select></label>`}<div id="professionPreview" class="profession-preview">${avatarSVG({job:edit?p.job:template.name,persona:edit?p.persona:{}})}<div><strong>${esc(edit?p.job:template.name)}</strong><small>${professionSource(edit?p.job:template.name)}</small></div></div><label>角色性别<select name="roleGender" onchange="refreshProfessionPreview()"><option value="male" ${edit&&p.persona?.gender==='female'?'':'selected'}>男</option><option value="female" ${edit&&p.persona?.gender==='female'?'selected':''}>女</option></select></label><label>玩家姓名<input name="name" value="${edit?esc(p.name):''}" maxlength="40" required></label><label>职业名称<input name="jobname" value="${esc(edit?p.job:template.name)}" maxlength="40" required></label><div class="fields">${input('salary','工资',template.salary)}${input('interest','利息',edit?(p.baseInterest||0):0)}${input('dividends','股利',edit?(p.baseDividends||0):0)}${input('real','房地产',edit?(p.baseReal||0):0)}${input('savings',edit?'当前现金（修正不补发开局薪水）':'储蓄',edit?p.cash:template.savings)}${input('child','每个孩子支出',template.child)}</div><h3>支出（每月）</h3><div class="fields">${labels.map((l,i)=>input('e'+i,l,template.exp[i])).join('')}</div><h3>负债（本金）</h3><div class="fields">${debtLabels.map((l,i)=>input('d'+i,l,template.debts[i])).join('')}</div>${edit?'':'<label>开局领款方式<select name="start"><option value="flow">101 经典：储蓄 + 一次月现金流</option><option value="saving">仅储蓄（按你们的版本）</option></select></label>'}<p class="muted">工程师、卡车司机、机械师使用你们提供的实物卡数值；经典101参考职业可按实物卡修正。现代扩展职业的工资、支出和负债采用游戏模拟数值。教育贷款、购车贷款在支出区为每月付款，在负债区为未还本金。</p>`,d=>{let exp=labels.map((_,i)=>num(d,'e'+i)),debts=debtLabels.map((_,i)=>num(d,'d'+i));commit(edit?'修正基础职业资料':'建账并发放开局现金',()=>{if(edit){Object.assign(p,{persona:{...p.persona,gender:d.get('roleGender')||'male'},name:txt(d,'name'),job:txt(d,'jobname'),baseInterest:num(d,'interest'),baseDividends:num(d,'dividends'),baseReal:num(d,'real'),salary:num(d,'salary'),cash:num(d,'savings'),child:num(d,'child'),exp,debts})}else{let salary=num(d,'salary'),cash=num(d,'savings')+(d.get('start')==='flow'?salary+num(d,'interest')+num(d,'dividends')+num(d,'real')-sum(exp):0);if(cash<0)throw Error('开局现金不能为负');let n={id:crypto.randomUUID(),persona:{gender:d.get('roleGender')||'male'},name:txt(d,'name'),job:txt(d,'jobname'),baseInterest:num(d,'interest'),baseDividends:num(d,'dividends'),baseReal:num(d,'real'),startingSavings:num(d,'savings'),salary,cash,child:num(d,'child'),exp,debts,children:0,loan:0,assets:[],paydays:0};state.players.push(n);state.active=n.id}})},{account:edit?p:null})}
 function professionSource(job){
   const template=professions.find(t=>t.name===job);
   if(template?.modern)return '现代扩展 · 游戏模拟数值';
@@ -268,9 +485,9 @@ function professionSource(job){
 }
 function refreshProfessionPreview(){let f=$('#form').elements,p={job:f.jobname.value,persona:{gender:f.roleGender.value}},el=$('#professionPreview');if(el)el.innerHTML=avatarSVG(p)+`<div><strong>${esc(p.job)}</strong><small>${professionSource(p.job)} · 工资 ${money(Number(f.salary.value))} · 月现金流 ${money(Number(f.salary.value)-labels.reduce((v,_,i)=>v+Number(f['e'+i].value),0))}</small></div>`}
 function fillJob(i){let t=i==='custom'?{name:'自定义',salary:0,savings:0,child:0,exp:Array(7).fill(0),debts:Array(5).fill(0)}:professions[i],f=$('#form').elements;f.jobname.value=t.name;['salary','savings','child'].forEach(k=>f[k].value=t[k]);['interest','dividends','real'].forEach(k=>f[k].value=0);t.exp.forEach((v,i)=>f['e'+i].value=v);t.debts.forEach((v,i)=>f['d'+i].value=v);refreshProfessionPreview()}
-function payday(id=state.active){let p=state.players.find(x=>x.id===id);if(!p)return toast('请先添加玩家');state.active=p.id;persist();let c=calc(p);open('薪水日结算 · '+esc(p.name),`<p>本次${c.flow>=0?'领取':'支付'} <strong>${money(Math.abs(c.flow))}</strong>。当前现金 ${money(p.cash)}，结算后 ${money(p.cash+c.flow)}。</p><p class="muted">只在经过或停在薪水日时确认一次。</p>${(p.pensions||[]).some(n=>pensionRemaining(p,n)===1)?`<p>本次结算后，缴满的保单从下一次结算起每份每月领取 ${money(PENSION.benefit)}。</p>`:''}`,()=>commit('薪水日结算 '+money(c.flow),()=>{debit(p,-c.flow);p.paydays++}))}
+function payday(id=state.active){let p=state.players.find(x=>x.id===id);if(!p)return toast('请先添加玩家');state.active=p.id;persist();let c=calc(p);open('薪水日 · 结算月现金流',`<p>本次${c.flow>=0?'领取':'支付'} <strong>${money(Math.abs(c.flow))}</strong>。当前现金 ${money(p.cash)}，结算后 ${money(p.cash+c.flow)}。</p><p class="muted">只在经过或停在薪水日时确认一次。</p>${(p.pensions||[]).some(n=>pensionRemaining(p,n)===1)?`<p>本次结算后，缴满的保单从下一次结算起每份每月领取 ${money(PENSION.benefit)}。</p>`:''}`,()=>commit('薪水日结算 '+money(c.flow),()=>{debit(p,-c.flow);p.paydays++}))}
 function cashForm(audit=false){let p=player();open(audit?'现金盘点修正':'录入额外收支',`<label>卡片 / 原因<input name="note" required maxlength="100"></label>${audit?'':'<label>方向<select name="direction"><option value="out">一次性支出</option><option value="in">一次性收款</option></select></label>'}${input('amount',audit?'盘点后的现金余额':'金额',audit?p.cash:0)}<p class="muted">仅改变现金，不改变每月收入支出。</p>`,d=>{let amount=num(d,'amount'),note=txt(d,'note');commit((audit?'现金盘点：':d.get('direction')==='out'?'支出：':'收款：')+note+' '+money(amount),()=>{if(audit)p.cash=amount;else debit(p,d.get('direction')==='out'?amount:-amount)})})}
-function assetEntryForm(){open('机会卡 · 购入资产',`<button class="alt" type="button" onclick="fill2BIG()">按实物卡填入：2BIG 优先股</button><label>资产 / 卡片名称<input name="name" required maxlength="80" placeholder="例如 MYT4U电子公司"></label><label>类型<select name="type" onchange="stockFields(this.value)"><option>房地产</option><option>企业</option><option>股票</option><option>利息</option><option>股利</option></select></label><label>股票代码（其他资产可留空）<input name="symbol" maxlength="24" placeholder="例如 MYT4U"></label><div class="fields"><div id="totalCost">${input('cost','总成本（股票按股数 × 每股买价自动算）')}</div><div id="stockPrice" hidden>${input('price','每股买价',1)}</div>${input('qty','股票数量（其他资产填 0）',0,'min="0" step="1"')}${input('debt','资产附带贷款本金')}<div id="stockDividend" hidden>${input('dividend','每股每月分红（无红利填 0）',0)}</div><div id="assetFlow">${input('flow','每月净现金流总额',0,'step="0.01"')}</div></div><div id="purchasePreview" class="notice" aria-live="polite"></div><p class="muted">股票总价 = 股数 × 每股买价；每月股利 = 股数 × 每股月分红。分红计入股利和月现金流，在薪水日统一领取，不另发一次。2BIG：每股 $1,200，每股月分红 $10，年收益率 10%。现金扣款 = 总成本 − 附带贷款。</p>`,d=>{let type=d.get('type'),qty=num(d,'qty'),cost=type==='股票'?qty*num(d,'price'):num(d,'cost'),debt=num(d,'debt'),name=txt(d,'name');if(cost<=0||debt>cost)throw Error('成本须大于 0，附带贷款不能超过成本');if(type==='股票'&&(!Number.isInteger(qty)||qty<=0))throw Error('股票数量须为正整数');commit('购入 '+name+' · 现金支付 '+money(cost-debt),()=>{let p=player();debit(p,cost-debt);p.assets.push({id:crypto.randomUUID(),name,type,symbol:String(d.get('symbol')||'').trim().toUpperCase(),cost,debt,flow:type==='股票'?qty*num(d,'dividend'):num(d,'flow'),qty})})});$('#form').oninput=purchasePreview;purchasePreview()}
+function assetEntryForm(){open('机会卡 · 购入资产',`<button class="alt" type="button" onclick="fill2BIG()">按实物卡填入：2BIG 优先股</button><label>资产 / 卡片名称<input name="name" required maxlength="80" placeholder="例如 MYT4U电子公司"></label><label>类型<select name="type" required onchange="stockFields(this.value)"><option value="">请选择资产类型</option><option selected>房地产</option><option>企业</option><option>股票</option><option>利息</option><option>股利</option></select></label><label>股票代码（其他资产可留空）<input name="symbol" maxlength="24" placeholder="例如 MYT4U"></label><div class="fields"><div id="totalCost">${input('cost','总成本（股票按股数 × 每股买价自动算）')}</div><div id="stockPrice" hidden>${input('price','每股买价',1)}</div>${input('qty','股票数量（其他资产填 0）',0,'min="0" step="1"')}${input('debt','资产附带贷款本金')}<div id="stockDividend" hidden>${input('dividend','每股每月分红（无红利填 0）',0)}</div><div id="assetFlow">${input('flow','每月净现金流总额',0,'step="0.01"')}</div></div><div id="purchasePreview" class="notice" aria-live="polite"></div><p class="muted">股票总价 = 股数 × 每股买价；每月股利 = 股数 × 每股月分红。分红计入股利和月现金流，在薪水日统一领取，不另发一次。2BIG：每股 $1,200，每股月分红 $10，年收益率 10%。现金扣款 = 总成本 − 附带贷款。</p>`,d=>{let type=d.get('type'),qty=num(d,'qty'),cost=type==='股票'?qty*num(d,'price'):num(d,'cost'),debt=num(d,'debt'),name=txt(d,'name');if(cost<=0||debt>cost)throw Error('成本须大于 0，附带贷款不能超过成本');if(type==='股票'&&(!Number.isInteger(qty)||qty<=0))throw Error('股票数量须为正整数');commit('购入 '+name+' · 现金支付 '+money(cost-debt),()=>{let p=player();debit(p,cost-debt);p.assets.push({id:crypto.randomUUID(),name,type,symbol:String(d.get('symbol')||'').trim().toUpperCase(),cost,debt,flow:type==='股票'?qty*num(d,'dividend'):num(d,'flow'),qty})})});$('#form').oninput=purchasePreview;purchasePreview()}
 function stockFields(type){$('#stockDividend').hidden=type!=='股票';$('#assetFlow').hidden=type==='股票';$('#stockPrice').hidden=type!=='股票';$('#totalCost').hidden=type==='股票';$('#form').elements.cost.required=type!=='股票';$('#form').elements.price.required=type==='股票';purchasePreview()}
 function purchasePreview(){let f=$('#form').elements;if(f.type.value!=='股票'){$('#purchasePreview').textContent='请按卡片填写总成本和每月净现金流。';return}let qty=Number(f.qty.value),price=Number(f.price.value),dividend=Number(f.dividend.value);$('#purchasePreview').innerHTML=`${row('买入总价',qty*price)}${row('每月股利总额 / 薪水日增加',qty*dividend)}<p>年分红收益率：${price>0?(dividend*12/price*100).toFixed(2):'0'}%（每股月分红 × 12 ÷ 每股买价），仅供说明，不额外发放。</p>`}
 function fill2BIG(){let f=$('#form').elements;f.name.value='优先股—2BIG电力公司';f.type.value='股票';f.symbol.value='2BIG';f.price.value=1200;f.dividend.value=10;f.qty.value=1;f.debt.value=0;f.flow.value=0;stockFields('股票')}
@@ -283,7 +500,7 @@ function sellForm(id){let p=player(),a=p.assets.find(x=>x.id===id),stock=a.qty>0
 function flowForm(id){let a=player().assets.find(x=>x.id===id);open('调整资产月收益',`<p>${esc(a.name)}</p>${input('flow','新的每月净现金流',a.flow,'step="0.01"')}<label>卡片 / 原因<input name="note" required></label>`,d=>commit('收益调整 '+a.name+' · '+txt(d,'note'),()=>a.flow=num(d,'flow')))}
 function loanForm(){let p=player();open('贷款与债务',`<label>办理事项<select name="kind"><option value="borrow">借银行贷款（每月利息 10%）</option><option value="repay">偿还银行贷款</option>${debtLabels.map((s,i)=>`<option value="${i}">全额还清 ${s} · ${money(p.debts[i])}</option>`).join('')}</select></label>${input('amount','银行借 / 还金额（其他债务自动按全额）',1000,'min="0" step="1000"')}<p class="muted">银行借还款为 1,000 的整数倍。原始债务须全额还清，对应月供同时清零。</p>`,d=>{let k=d.get('kind'),n=num(d,'amount');if(['borrow','repay'].includes(k)&&(n<=0||n%1000))throw Error('银行借还款须为正数且为 1,000 的倍数');commit(k==='borrow'?'银行借款 '+money(n):k==='repay'?'偿还银行贷款 '+money(n):'还清 '+debtLabels[Number(k)],()=>{if(k==='borrow'){p.loan+=n;p.cash+=n}else if(k==='repay'){if(n>p.loan)throw Error('还款超过银行贷款余额');debit(p,n);p.loan-=n}else{let i=Number(k);if(!p.debts[i])throw Error('该项没有待还债务');debit(p,p.debts[i]);p.debts[i]=0;p.exp[i+1]=0}})})}
 function eventForm(){let p=player(),c=calc(p);open('生活事件',`<label>实物卡事件<select name="kind"><option value="baby">生子：增加每月支出 ${money(p.child)}</option><option value="charity">慈善：支付总收入的 10%（${money(Math.round(c.income*10)/100)}）</option><option value="down">失业：支付一次总支出（${money(c.expenses)}）</option></select></label><p class="muted">慈善的掷骰福利、失业停两回合请在桌面执行。生子最多 3 个。工资不会因短暂失业永久删除。</p>`,d=>{let k=d.get('kind');commit(k==='baby'?'生子，增加每月支出':k==='charity'?'慈善捐款':'失业，支付一次总支出；停两回合',()=>{if(k==='baby'){if(p.children>=3)throw Error('已达到 3 个子女上限');p.children++}else debit(p,k==='charity'?Math.round(c.income*10)/100:c.expenses)})})}
-function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='现金流存档-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.textContent='下载本次存档';a.id='save-download-link';a.style.cssText='display:inline-block;background:#6952db;color:white;padding:9px 16px;border-radius:8px;text-decoration:none';$('#saveNotice')?.remove();let notice=document.createElement('div');notice.id='saveNotice';notice.className='notice';notice.append('存档已准备。如果没有自动下载，请点击： ',a);$('#players').after(notice);a.click();setTimeout(()=>{URL.revokeObjectURL(url);notice.remove()},600000);toast('请确认浏览器已保存 JSON 存档；下次使用“导入存档”继续。')}
+function backup(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='现金流存档-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';a.textContent='下载本次存档';a.id='save-download-link';a.style.cssText='display:inline-block;background:#6952db;color:white;padding:9px 16px;border-radius:8px;text-decoration:none';$('#saveNotice')?.remove();let notice=document.createElement('div');notice.id='saveNotice';notice.className='notice';notice.append('存档已准备。如果没有自动下载，请点击： ',a);$('#quickbar').after(notice);a.click();setTimeout(()=>{URL.revokeObjectURL(url);notice.remove()},600000);toast('请确认浏览器已保存 JSON 存档；下次使用“导入存档”继续。')}
 function validate(s){if(!s||s.version!==1||!Array.isArray(s.players)||!Array.isArray(s.logs)||s.players.length>100)throw Error('存档格式不正确');let ids=new Set;const number=(n,neg=false)=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=1e12&&(neg||n>=0);for(let p of s.players){if(typeof p.id!=='string'||ids.has(p.id)||typeof p.name!=='string'||typeof p.job!=='string')throw Error('玩家格式不正确');ids.add(p.id);for(let k of ['salary','cash','child','loan','children','paydays'])if(!number(p[k]))throw Error('存档数值无效');if(p.pensions!==undefined&&(!Array.isArray(p.pensions)||!p.pensions.every(n=>Number.isInteger(n)&&n>=0&&n<=p.paydays)))throw Error('养老保险数据无效');if(p.children>3||!Number.isInteger(p.children)||!Array.isArray(p.exp)||p.exp.length!==7||!p.exp.every(n=>number(n))||!Array.isArray(p.debts)||p.debts.length!==5||!p.debts.every(n=>number(n))||!Array.isArray(p.assets))throw Error('职业数据无效');for(let a of p.assets)if(typeof a.id!=='string'||typeof a.name!=='string'||!['房地产','企业','股票','股利','利息'].includes(a.type)||!number(a.cost)||!number(a.debt)||!number(a.flow,true)||!number(a.qty))throw Error('资产数据无效')}if(s.players.length&&!ids.has(s.active))throw Error('当前玩家无效');for(let l of s.logs)if(!l||typeof l.text!=='string'||typeof l.time!=='string'||typeof l.player!=='string')throw Error('流水无效');return s}
 $('#file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;if(f.size>5e6)throw Error('存档过大');let s=validate(JSON.parse(await f.text()));if(!confirm('导入将替换当前全桌数据。请先导出备份。继续？'))return;state={...s,history:[]};persist();toast('存档已恢复')}catch(err){toast('导入失败：'+err.message)}finally{e.target.value=''}};
 

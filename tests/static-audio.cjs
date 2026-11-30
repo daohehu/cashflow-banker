@@ -16,7 +16,7 @@ let exportedBlob=null,exportedName=null;
 const testState={version:1,players:[],active:null,history:[],logs:[]};
 const fakeAnchor={style:{},click(){exportedName=this.download}};
 const notice={append(){},remove(){}};
-context.state=testState;context.Blob=Blob;context.URL={createObjectURL(blob){exportedBlob=blob;return 'blob:test'},revokeObjectURL(){}};context.document={createElement(tag){return tag==='a'?fakeAnchor:notice}};context.$=selector=>selector==='#players'?{after(){}}:null;context.setTimeout=()=>{};context.toast=()=>{};
+context.state=testState;context.Blob=Blob;context.URL={createObjectURL(blob){exportedBlob=blob;return 'blob:test'},revokeObjectURL(){}};context.document={createElement(tag){return tag==='a'?fakeAnchor:notice}};context.$=selector=>selector==='#quickbar'?{after(){}}:null;context.setTimeout=()=>{};context.toast=()=>{};
 vm.runInContext(html.match(/function backup\(\)\{[^\n]+/)[0],context);
 vm.runInContext('backup()',context);
 assert.ok(exportedName.endsWith('.json'));assert.ok(exportedBlob.size>0);
