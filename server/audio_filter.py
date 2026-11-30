@@ -20,7 +20,9 @@ def decode(data):
     chunks=[];resampler=av.AudioResampler(format='fltp',layout='mono',rate=16000)
     with av.open(io.BytesIO(data)) as container:
         for frame in container.decode(audio=0):
-            for converted in resampler.resample(frame):chunks.append(converted.to_ndarray().reshape(-1))
+            for converted in resampler.resample(frame):
+                chunks.append(converted.to_ndarray().reshape(-1))
+                if sum(c.size for c in chunks)>16000*45:raise ValueError('Clip is too long')
         for converted in resampler.resample(None):chunks.append(converted.to_ndarray().reshape(-1))
     if not chunks:raise ValueError('No audio')
     return np.concatenate(chunks).astype(np.float32)
@@ -34,7 +36,8 @@ def classify(data):
             return cached
         if MODEL is None:MODEL=WhisperModel(os.environ.get('WHISPER_MODEL', str(Path(__file__).with_name('speech-filter-model'))),device='cpu',compute_type='int8',cpu_threads=4)
         try:audio=decode(data)
-        except ValueError:
+        except ValueError as error:
+            if str(error)=='Clip is too long':raise
             result={'has_words':False,'text':'','kind':'nonlexical','duration':0}
             CACHE[key]=result
             return result

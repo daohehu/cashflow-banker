@@ -9,6 +9,5 @@ COPY web/ web/
 COPY index.html .
 ENV PORT=8080 DATA_DIR=/data PYTHONUNBUFFERED=1
 RUN mkdir -p /data && useradd -u 10001 -m game && chown game /data
-USER game
 EXPOSE 8080
-CMD ["python", "server/app.py"]
+CMD ["python", "server/entrypoint.py"]
