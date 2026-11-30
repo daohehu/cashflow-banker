@@ -9,3 +9,5 @@ __pycache__/
 .speech-filter-cache.json
 server/speech-filter-model/
 .DS_Store
+
+public/

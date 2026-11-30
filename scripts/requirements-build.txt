@@ -1,0 +1,5 @@
+# Maintainer-only. Players need only a browser.
+edge-tts==7.3.1
+faster-whisper==1.2.1
+av>=14,<17
+numpy>=1.26,<3
