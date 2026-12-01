@@ -495,25 +495,25 @@ const NARUTO_CHARACTERS = [
 
 const NARUTO_VOICES=Object.fromEntries(Object.entries({
   '56':[
+    ["kage-bunshin","影分身の術","https://www.bilibili.com/video/BV1NPna6pE6B/?t=34",2],
+    ["naruto-nindo","それがオレの忍道だ！","https://www.bilibili.com/video/BV1NPna6pE6B/?t=48"],
     ["dattebayo","だってばよ","https://www.myinstants.com/en/instant/dattebayo-naruto-6237/"],
     ["rasengan","螺旋丸","https://www.myinstants.com/en/instant/naruto-rasengan-shippuden-23365/"],
-    ["kage-bunshin","影分身の術","https://www.myinstants.com/en/instant/kage-bunshin-no-jutsu-naruto-21667/"],
-    ["rasenshuriken","風遁・螺旋手裏剣","https://www.myinstants.com/en/instant/fuuton-rasen-shuriken-naruto-43128/"],
     ["naruto-matasetana","待たせたな！","https://www.bilibili.com/video/BV1c4411a7pq/?p=9&t=10"],
   ],
   '61':[
-    ["amaterasu","天照","https://www.myinstants.com/en/instant/amaterasu/"],
-    ["itachi-mangekyo","万華鏡写輪眼","https://www.myinstants.com/en/instant/itachi-sharingan-naruto-43808/"],
-    ["itachi-tsukuyomi","月読","https://www.bilibili.com/video/BV1N4411a7e9/?p=5&t=27"],
+    ["amaterasu","天照","https://www.bilibili.com/video/BV1En4y197KA/?t=21",2],
+    ["itachi-tsukuyomi","月読","https://www.bilibili.com/video/BV1En4y197KA/?t=39",2],
+    ["itachi-gokakyu","火遁・豪火球の術","https://www.bilibili.com/video/BV1En4y197KA/?t=13"],
+    ["itachi-daibakuha","大爆破","https://www.bilibili.com/video/BV1En4y197KA/?t=34"],
     ["itachi-true-power","真の力を見せてやろう","https://www.bilibili.com/video/BV1c4411a7pq/?p=5&t=5"],
-    ["itachi-reality","これが現実だ","https://www.bilibili.com/video/BV1c4411a7pq/?p=5&t=18"],
   ],
   '309':[
+    ["itami","痛みを感じろ","https://www.bilibili.com/video/BV1Kz421B74q/?t=8",2],
+    ["bansho-tenin","万象天引","https://www.bilibili.com/video/BV1Kz421B74q/?t=70",2],
+    ["pain-sabaki","裁きを与える","https://www.bilibili.com/video/BV1Kz421B74q/?t=63"],
     ["shinra-tensei","神羅天征","https://www.myinstants.com/en/instant/shinra-tenseii-8808/"],
     ["chibaku-tensei","地爆天星","https://www.myinstants.com/en/instant/chibaku-tensei-69551/"],
-    ["bansho-tenin","万象天引","https://www.myinstants.com/en/instant/banshou-tennin-2435/"],
-    ["itami","痛みを感じろ","https://www.myinstants.com/en/instant/pain-itami-o-kanjiro-15457/"],
-    ["pain-intro","我々はペイン","https://www.bilibili.com/video/BV1c4411a7pq/?p=10&t=38"],
   ],
   '74':[
     ["madara-genjitsu","現実を見ろ","https://www.myinstants.com/en/instant/madara-genjutsu-88728/"],
@@ -523,23 +523,28 @@ const NARUTO_VOICES=Object.fromEntries(Object.entries({
     ["madara-time","時が来たか","https://www.bilibili.com/video/BV1c4411a7pq/?p=4&t=113"],
   ],
   '361':[
-    ["kakashi-raikiri","雷切","https://www.myinstants.com/en/instant/kakashi-raikiri-84986/"],
-    ["kakashi-mangekyo","万華鏡写輪眼","https://www.myinstants.com/en/instant/mangekyo-kakashi-by-mibu-20253/"],
+    ["kakashi-raikiri","雷切","https://www.bilibili.com/video/BV1Em421V76c/?t=45",2],
+    ["kakashi-kamui","神威","https://www.bilibili.com/video/BV1Em421V76c/?t=39"],
+    ["kakashi-doryuheki","土流壁","https://www.bilibili.com/video/BV1Em421V76c/?t=48"],
+    ["kakashi-suiryudan","水龍弾の術","https://www.bilibili.com/video/BV1Em421V76c/?t=53"],
     ["kakashi-sennen","千年殺し","https://www.bilibili.com/video/BV1px411e787/?t=136"],
-    ["kakashi-taijutsu","体術を教えてやる","https://www.bilibili.com/video/BV1px411e787/?t=50"],
-    ["kakashi-come-on","かかってこい","https://www.bilibili.com/video/BV1px411e787/?t=72"],
   ],
   '108':[
-    ["gaara-intro","砂瀑の我愛羅","https://www.myinstants.com/en/instant/sabaku-no-gaara-55144/"],
+    ["gaara-mamoru","この里はオレが守る","https://www.bilibili.com/video/BV1RedzYEEgk/?t=0"],
+    ["gaara-chance","このチャンスは逃さん","https://www.bilibili.com/video/BV1RedzYEEgk/?t=3"],
+    ["gaara-ryusabakuryu","流砂瀑流","https://www.bilibili.com/video/BV1RedzYEEgk/?t=46"],
+    ["gaara-nigeba","逃げ場はない","https://www.bilibili.com/video/BV1RedzYEEgk/?t=54"],
+    ["gaara-chikara","オレたちの力をここで見せる","https://www.bilibili.com/video/BV1RedzYEEgk/?t=89"],
   ],
   '382':[
     ["hinata-naruto-kun","ナルト君","https://www.myinstants.com/en/instant/hinata-naruto-kun-81787/"],
   ],
   '66':[
-    ["sasuke-naruto","ナルト！","https://www.myinstants.com/en/instant/sasuke-narutoo-37420/"],
+    ["sasuke-kokoda","ここだ！","https://www.bilibili.com/video/BV151421B7Wp/?t=32"],
+    ["sasuke-chidori-eiso","千鳥鋭槍","https://www.bilibili.com/video/BV151421B7Wp/?t=50"],
+    ["sasuke-moero","燃えろ！","https://www.bilibili.com/video/BV151421B7Wp/?t=53"],
+    ["sasuke-ikari","オレの怒りを…憎しみを知るがいい","https://www.bilibili.com/video/BV151421B7Wp/?t=75"],
     ["sasuke-ikuzo","いくぞ！","https://www.bilibili.com/video/BV1c4411a7pq/?p=2&t=0"],
-    ["sasuke-follow","俺に続け！","https://www.bilibili.com/video/BV1c4411a7pq/?p=2&t=20"],
-    ["sasuke-owari","もう終わりだ","https://www.bilibili.com/video/BV1c4411a7pq/?p=2&t=28"],
   ],
   '13':[
     ["choji-nikudan","肉弾戦車","https://www.animecharactersdatabase.com/quotesbycharacter.php?cid=10901&line_id=238014"],
@@ -549,9 +554,9 @@ const NARUTO_VOICES=Object.fromEntries(Object.entries({
     ["choji-mouiccho","もう一丁！","https://www.bilibili.com/video/BV1Vt411H7qM/?p=66&t=70"],
   ],
   '366':[
+    ["sakura-ikuzo","行くぞ！","https://www.bilibili.com/video/BV1Ex4y1J7Zv/?t=80"],
+    ["sakura-shannaro","しゃーんなろー！","https://www.bilibili.com/video/BV1Ex4y1J7Zv/?t=130"],
     ["sakura-arigato","ありがとうございました","https://www.bilibili.com/video/BV1c4411a7pq/?p=9&t=65"],
-    ["sakura-mukashi","昔とは違う","https://www.bilibili.com/video/BV1c4411a7pq/?p=9&t=74"],
-    ["sakura-ippomae","一歩先に立ってみせる","https://www.bilibili.com/video/BV1c4411a7pq/?p=9&t=75"],
     ["sakura-shishou","師匠の教え","https://www.bilibili.com/video/BV1c4411a7pq/?p=9&t=48"],
   ],
   '67':[
@@ -602,6 +607,6 @@ const NARUTO_VOICES=Object.fromEntries(Object.entries({
     ["lee-nevergiveup","最後まで諦めちゃダメです","https://www.animecharactersdatabase.com/quotesbycharacter.php?cid=10906&line_id=501887"],
     ["lee-mada","まだまだ！","https://www.animecharactersdatabase.com/quotesbycharacter.php?cid=10906&line_id=501874"],
   ],
-}).map(([id,clips])=>[id,clips.map(([slug,label,source])=>({
-  key:'naruto-'+slug,label,source,url:'./assets/naruto-'+slug+'.mp3'
+}).map(([id,clips])=>[id,clips.map(([slug,label,source,version])=>({
+  key:'naruto-'+slug,label,source,url:'./assets/naruto-'+slug+'.mp3'+(version?'?v='+version:'')
 }))]));
