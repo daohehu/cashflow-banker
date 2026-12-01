@@ -33,3 +33,12 @@ assert.equal(verdicts._meta.filtered,Object.values(verdicts).filter(x=>x.has_wor
 assert.equal(Object.keys(manifest.clips).length,285);
 assert.ok(fs.statSync('assets/voice-bank.mp3').size>1000000);assert.ok(fs.statSync('assets/coin-bright.mp3').size>1000);
 console.log('173 heroes, 29 new Popstar lines, 285 recordings and full filtering coverage passed');
+
+vm.runInContext(fs.readFileSync('assets/naruto-data.js','utf8'),context);
+const narutoClips=vm.runInContext('Object.values(NARUTO_VOICES).flat()',context);
+assert.ok(narutoClips.length>=3);
+for(const {url} of narutoClips){
+  assert.match(url,/^\.\/assets\/[^/]+\.mp3$/);
+  assert.ok(fs.statSync(url).size>1000,url);
+}
+console.log('Naruto starter clips are included in the GitHub Pages assets');

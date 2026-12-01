@@ -32,7 +32,7 @@ function renderNarutoPreview(element,hero){
   const links=(NARUTO_SOURCES[hero.id]||[]).map(([label,url])=>`<a href="${url}" target="_blank" rel="noopener">${esc(label)}</a>`).join(' · ');
   element.innerHTML=`<img src="${hero.splash}" alt="${esc(hero.name)}肖像">
     <strong>${esc(hero.name)} · ${esc(hero.title)}</strong>
-    <small>${count?'已配置 '+count+' 段日语切片'+(clips.some(clip=>clip.remote)?' · 含联网切片':''):'待导入日语切片'}${links?'<br>'+links:''}</small>
+    <small>${count?'已配置 '+count+' 段日语切片':'待导入日语切片'}${links?'<br>'+links:''}</small>
     <div class="character-voice-tools">
       <label>导入此角色的日语切片<input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple onchange="importNarutoClips(this)"></label>
       <small>导入后保存在当前浏览器，适用于此角色的试听和轮播。</small>

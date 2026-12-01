@@ -76,7 +76,7 @@
 }
 
 </style><input id="file" type="file" accept="application/json" hidden><main><section id="quickbar" class="quickbar" aria-label="常用操作"></section><section id="tabletop" class="tabletop" aria-label="全桌玩家概览"></section><div id="app"></div><p class="foot">英雄联盟素材 © Riot Games · 免费非官方同人作品，未经 Riot 赞助或认可。<br>免费静态版 · 自动保存在当前浏览器；换电脑请导出存档，再导入继续。金额为游戏美元。<br>已加入经典101共12种职业，支持继续添加玩家和自定义职业。原有三张实物卡数值保留。<br><span class="sources-note">职业参考：<a href="https://www.scribd.com/document/359935254/Cashflow-101-Professions" target="_blank" rel="noopener">经典职业卡扫描</a> · 头像：<a href="https://broadside2037.com/pfp" target="_blank" rel="noopener">Broadside CC0</a> · <a href="https://www.dicebear.com/styles/adventurer/" target="_blank" rel="noopener">Adventurer / Lisa Wischofsky</a> · <a href="https://www.dicebear.com/styles/fun-emoji/" target="_blank" rel="noopener">Fun Emoji / Davis Uche</a> · <a href="https://github.com/twitter/twemoji" target="_blank" rel="noopener">Twemoji / Twitter</a>（后三者 CC BY 4.0）。清脆金币声：本项目原创。支付音效：<a href="https://opengameart.org/content/purchasing-sound-effect" target="_blank" rel="noopener">Spring Spring</a>（CC0） · <a href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">录音制作工具（仅制作阶段使用）</a></span> · 非官方辅助工具，实物卡为准。支持内圈记账；外圈与破产处置由桌面规则裁定。</p></main><dialog id="modal"></dialog><div id="toast" class="toast" hidden></div><div id="game-event" class="game-event" role="status" aria-live="polite" hidden></div>
-<script src="./assets/naruto-data.js"></script><script src="./assets/naruto-voice.js"></script><script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js?v=1.1.0-3"></script><script src="./assets/card-dictation.js?v=1.1.0-3"></script><script>
+<script src="./assets/naruto-data.js?v=2"></script><script src="./assets/naruto-voice.js?v=2"></script><script src="./assets/legacy-data.js"></script><script src="./assets/static-audio.js"></script><script src="./assets/voice-input.js?v=1.1.0-3"></script><script src="./assets/card-dictation.js?v=1.1.0-3"></script><script>
 const KEY='cashflow-internet-local-v1',labels=['税金','住房抵押贷款/房租','教育贷款','购车贷款','信用卡支出','额外支出','其他支出'],debtLabels=['住房抵押贷款','教育贷款','购车贷款','信用卡','额外负债'];
 const professions=[{"name":"工程师","salary":4900,"savings":400,"child":250,"exp":[1050,750,60,140,120,50,1090],"debts":[75000,12000,7000,4000,1000],"role":"engineer","photo":true},{"name":"卡车司机","salary":2500,"savings":750,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[40000,0,4000,2000,1000],"role":"driver","photo":true},{"name":"机械师","salary":2000,"savings":400,"child":110,"exp":[360,300,0,60,60,50,450],"debts":[30000,0,3000,2000,1000],"role":"mechanic","photo":true},{"name":"医生","salary":13200,"savings":400,"child":640,"exp":[3420,1900,750,380,270,50,2880],"debts":[202000,150000,19000,9000,1000],"role":"doctor","photo":false},{"name":"律师","salary":7500,"savings":400,"child":380,"exp":[1830,1100,390,220,180,50,1650],"debts":[115000,78000,11000,6000,1000],"role":"lawyer","photo":false},{"name":"飞行员","salary":9500,"savings":400,"child":480,"exp":[2350,1330,0,300,660,50,2210],"debts":[143000,0,15000,22000,1000],"role":"pilot","photo":false},{"name":"企业经理","salary":4600,"savings":400,"child":240,"exp":[910,700,60,120,90,50,1000],"debts":[75000,12000,6000,3000,1000],"role":"manager","photo":false},{"name":"教师","salary":3300,"savings":400,"child":180,"exp":[630,500,60,100,90,50,760],"debts":[50000,12000,5000,3000,1000],"role":"teacher","photo":false},{"name":"护士","salary":3100,"savings":480,"child":170,"exp":[600,400,30,100,90,50,710],"debts":[47000,6000,5000,3000,1000],"role":"nurse","photo":false},{"name":"警察","salary":3000,"savings":520,"child":160,"exp":[580,400,0,100,60,50,690],"debts":[46000,0,5000,2000,1000],"role":"police","photo":false},{"name":"秘书","salary":2500,"savings":710,"child":140,"exp":[460,400,0,80,60,50,570],"debts":[38000,0,4000,2000,1000],"role":"secretary","photo":false},{"name":"清洁工","salary":1600,"savings":560,"child":70,"exp":[280,200,0,60,60,50,300],"debts":[20000,0,4000,2000,1000],"role":"janitor","photo":false}];
 // Original game values in the same expense and debt order as the classic templates.
@@ -237,6 +237,7 @@ function keepSkippedVoice(key){voiceOverrides[key]={has_words:true,text:voiceSki
 async function voiceVerdict(clip,bytes,signal){if(clip.kind==='naruto')return {has_words:true};if(voiceOverrides[clip.key])return voiceOverrides[clip.key];let table=await staticHeroVerdicts();return table[clip.key]||VOICE_FILTER_INDEX[clip.key]||{has_words:true,kind:'unreviewed'}}
 async function playHeroLine(p,force=false){
  if(!experience.roleVoice&&!force)return;
+ unlockAudio(force);
  stopNaturalVoice();
  const count=heroClipPool(p).length;
  if(!count){
@@ -260,23 +261,8 @@ async function playHeroLine(p,force=false){
     renderVoiceSkipReport();
     continue;
    }
-   let bytes;
-   try{
-    const signal=clip.remote?AbortSignal.any([controller.signal,AbortSignal.timeout(4000)]):controller.signal;
-    bytes=await heroBytes(clip,signal);
-   }catch(error){
-    if(!clip.remote||controller.signal.aborted||seq!==neuralSequence)throw error;
-    const audio=new Audio(clip.url);
-    audio.volume=experience.volume;
-    const stop=()=>{audio.pause();audio.removeAttribute('src');audio.load();};
-    neuralPlaying={stop};
-    const playbackTimer=setTimeout(stop,8000);
-    try{await audio.play()}finally{clearTimeout(playbackTimer)}
-    if(seq===neuralSequence)toast(clip.hero.name+' · '+clip.label);
-    return;
-   }
+   const bytes=await heroBytes(clip,controller.signal);
    if(seq!==neuralSequence)return;
-   unlockAudio(force);
    if(!gameAudio)throw Error('浏览器不支持音频播放');
    await gameAudio.resume();
    const decoded=await gameAudio.decodeAudioData(bytes.slice(0));
@@ -305,7 +291,7 @@ async function playHeroLine(p,force=false){
 function heroDraftPlayer(){let p=state.players.find(x=>x.id===avatarDraft?.id),f=$('#form')?.elements;return p&&f?{...p,persona:{...p.persona,avatarStyle:avatarDraft.style,avatarKey:avatarDraft.choices[avatarDraft.style],heroVoicePool:f.heroVoicePool?.value||'game',heroPlayback:f.heroPlayback?.value||'cycle'}}:null}
 async function cacheCurrentHero(){let p=heroDraftPlayer();if(!p||avatarChoice(p).style!=='lol')return;if(avatarChoice(p).numeric===103){$('#heroCacheStatus').textContent='2023升级版偶像歌手阿狸的29段专属台词已内置，无需额外下载。';return}let pool=heroClipPool({...p,persona:{...p.persona,heroVoicePool:'game'}}).filter(x=>x.kind==='game'),status=$('#heroCacheStatus');if(!pool.length){status.textContent='这个英雄目前只有两段内置客户端台词，尚未找到对局扩展库。';return}let token=++heroDownloadToken,done=0,failed=0,stored=0,cursor=0;status.textContent='开始缓存 '+pool.length+' 段对局语音…';async function worker(){while(token===heroDownloadToken&&cursor<pool.length){let clip=pool[cursor++];try{let signal=AbortSignal.timeout(65000),bytes=await heroBytes(clip,signal);await voiceVerdict(clip,bytes,signal);if(await saveHeroAudio(clip.url,bytes))stored++;else failed++}catch{failed++}done++;if(status.isConnected)status.textContent='当前英雄预处理进度 '+done+' / '+pool.length+' · 已保存 '+stored+' · 未成功 '+failed}}await Promise.all([worker(),worker(),worker()]);if(token===heroDownloadToken&&status.isConnected)status.textContent='预处理完成：'+stored+' / '+pool.length+' 段已保存到当前浏览器'+(failed?'，'+failed+' 段未成功，可再次点击补齐':'；以后播放无需重新下载')}
 function stopHeroCaching(){heroDownloadToken++;let el=$('#heroCacheStatus');if(el)el.textContent='已停止排队下载；正在请求的片段完成后停止。'}
-function selectPlayer(id){let p=state.players.find(x=>x.id===id);if(!p)return;state.active=p.id;persist();clearTimeout(roleSelectTimer);if(bankerBusy){if(experience.roleVoice)pendingRole=p.id;return}stopNaturalVoice();roleSelectTimer=setTimeout(()=>playRoleLine(p),160)}
+function selectPlayer(id){let p=state.players.find(x=>x.id===id);if(!p)return;if(experience.roleVoice)unlockAudio();state.active=p.id;persist();clearTimeout(roleSelectTimer);if(bankerBusy){if(experience.roleVoice)pendingRole=p.id;return}stopNaturalVoice();roleSelectTimer=setTimeout(()=>playRoleLine(p),160)}
 function experienceAfter(before,text){try{if(/^(设置|编辑|修正|现金盘点|加入)/.test(text))return;const prior=new Map(before.players.map(p=>[p.id,p])),changed=state.players.filter(p=>prior.has(p.id)),actor=player();let milestone=null;
 for(const p of changed){let old=prior.get(p.id),a=calc(old),b=calc(p);if(b.passive>b.expenses&&a.passive<=a.expenses){milestone={p,title:'跳出老鼠圈！',detail:'非工资收入已超过总支出'};break}let ar=a.expenses>0?a.passive/a.expenses:0,br=b.expenses>0?b.passive/b.expenses:0;for(let m of [1,.75,.5,.25])if(ar<m&&br>=m){milestone={p,title:'现金流里程碑 · '+Math.round(m*100)+'%',detail:'非工资收入覆盖总支出 '+Math.round(br*100)+'%'};break}if(!milestone&&old.assets.length===0&&p.assets.length>0)milestone={p,title:'第一笔投资！',detail:'开始建立你的资产组合'};if(milestone)break}
 let delta=actor&&prior.has(actor.id)?Math.round((actor.cash-prior.get(actor.id).cash)*100)/100:0,kind=/玩家转账/.test(text)?'trade':/拆分/.test(text)?'split':/购入/.test(text)?'buy':delta<0?'pay':'coin',spoken='',name=actor?.name||'银行';

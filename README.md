@@ -15,7 +15,7 @@
 
 点玩家卡片里的「角色台词与头像」，选择英雄联盟或火影忍者。英雄联盟可按名称、称号和英文名搜索。火影忍者头像目录来自 [NARUTOP99 官方角色榜](https://narutop99.naruto-official.com/)，共有 488 位角色，支持日文名、英文名以及常见角色的中文名和招式别名。
 
-鼬的「天照」、鸣人的「だってばよ」和佩恩天道的「神羅天征」配置了来自 Myinstants 的联网短切片。卡卡西的「千年殺し」和丁次的「肉弾戦車」可在对应角色的预览里查看来源，目前仍待导入音频。[The Sounds Resource 的《究极风暴 2》日语战斗语音](https://sounds.spriters-resource.com/playstation_3/narutoshippudenultimateninjastorm2/) 可按角色查看。
+鼬的「天照」、鸣人的「だってばよ」和佩恩天道的「神羅天征」使用随网页部署的 Myinstants 原声短切片。卡卡西的「千年殺し」和丁次的「肉弾戦車」可在对应角色的预览里查看来源，目前仍待导入音频。[The Sounds Resource 的《究极风暴 2》日语战斗语音](https://sounds.spriters-resource.com/playstation_3/narutoshippudenultimateninjastorm2/) 可按角色查看。
 
 在角色预览中选择「导入此角色的日语切片」，可一次导入多段短音频，每段最多 30 秒和 12 MB。导入的音频由当前浏览器保存，换电脑时需重新导入音频。切换玩家时可依次轮播或随机不重复，也可以在角色设置里试听。
 

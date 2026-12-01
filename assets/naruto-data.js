@@ -494,7 +494,7 @@ const NARUTO_CHARACTERS = [
 });
 
 const NARUTO_VOICES={
-  '56':[{key:'naruto-dattebayo',label:'だってばよ',url:'https://www.myinstants.com/media/sounds/d-a-t-t-e-b-a-y-o-meme-audiotrimmer.mp3',remote:true}],
-  '61':[{key:'naruto-itachi-amaterasu',label:'天照（あまてらす）',url:'https://www.myinstants.com/media/sounds/loko.mp3',remote:true}],
-  '309':[{key:'naruto-shinra-tensei',label:'神羅天征（しんらてんせい）',url:'https://www.myinstants.com/media/sounds/shinra-tensei_S3ihgok.mp3',remote:true}]
+  '56':[{key:'naruto-dattebayo',label:'だってばよ',url:'./assets/naruto-dattebayo.mp3'}],
+  '61':[{key:'naruto-itachi-amaterasu',label:'天照（あまてらす）',url:'./assets/naruto-amaterasu.mp3'}],
+  '309':[{key:'naruto-shinra-tensei',label:'神羅天征（しんらてんせい）',url:'./assets/naruto-shinra-tensei.mp3'}]
 };
