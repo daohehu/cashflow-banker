@@ -22,6 +22,10 @@ const NARUTO_VOICE_KEY='cashflow-naruto-clips-v1';
 let narutoLocalClips={};
 try{narutoLocalClips=JSON.parse(localStorage.getItem(NARUTO_VOICE_KEY))||{}}catch{}
 
+function narutoVoiceCount(id){
+  return (NARUTO_VOICES[id]?.length||0)+(narutoLocalClips[id]?.length||0);
+}
+
 function narutoClipPool(hero){
   return [...(narutoLocalClips[hero.id]||[]),...(NARUTO_VOICES[hero.id]||[])].map(clip=>({...clip,kind:'naruto'}));
 }
@@ -33,10 +37,20 @@ function renderNarutoPreview(element,hero){
   element.innerHTML=`<img src="${hero.splash}" alt="${esc(hero.name)}肖像">
     <strong>${esc(hero.name)} · ${esc(hero.title)}</strong>
     <small>${count?'已配置 '+count+' 段日语切片':'待导入日语切片'}${links?'<br>'+links:''}</small>
+    ${count?`<details class="naruto-clip-list" open>
+      <summary>日语台词</summary>
+      <ul>${clips.map(clip=>`<li><button type="button" class="alt" data-clip="${esc(clip.key)}" onclick="previewNarutoClip(this.dataset.clip)">试听</button><span>${esc(clip.label)}</span>${clip.source?`<a href="${esc(clip.source)}" target="_blank" rel="noopener" aria-label="${esc(clip.label)}的来源">出处</a>`:''}</li>`).join('')}</ul>
+    </details>`:''}
     <div class="character-voice-tools">
       <label>导入此角色的日语切片<input type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" multiple onchange="importNarutoClips(this)"></label>
       <small>导入后保存在当前浏览器，适用于此角色的试听和轮播。</small>
     </div>`;
+}
+
+function previewNarutoClip(key){
+  if(bankerBusy)return toast('请等待交易播报结束');
+  const player=heroDraftPlayer();
+  if(player)return playHeroLine(player,true,key);
 }
 
 async function importNarutoClips(input){

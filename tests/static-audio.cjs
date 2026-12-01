@@ -36,9 +36,13 @@ console.log('173 heroes, 29 new Popstar lines, 285 recordings and full filtering
 
 vm.runInContext(fs.readFileSync('assets/naruto-data.js','utf8'),context);
 const narutoClips=vm.runInContext('Object.values(NARUTO_VOICES).flat()',context);
-assert.ok(narutoClips.length>=3);
+const narutoCoverage=vm.runInContext('Object.values(NARUTO_VOICES).filter(clips=>clips.length>=4).length',context);
+assert.ok(narutoCoverage>=16);
+for(const key of ['naruto-choji-nikudan','naruto-kakashi-sennen'])assert.ok(narutoClips.some(clip=>clip.key===key));
+assert.equal(new Set(narutoClips.map(clip=>clip.key)).size,narutoClips.length);
+assert.ok(vm.runInContext('Object.keys(NARUTO_VOICES).every(id=>NARUTO_CHARACTERS.some(hero=>hero.id===id))',context));
 for(const {url} of narutoClips){
   assert.match(url,/^\.\/assets\/[^/]+\.mp3$/);
   assert.ok(fs.statSync(url).size>1000,url);
 }
-console.log('Naruto starter clips are included in the GitHub Pages assets');
+console.log('Curated Naruto clips are included in the GitHub Pages assets');
