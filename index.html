@@ -54,6 +54,22 @@
 .hero-skin .cashflow-formula .formula-result{background:#302a24;color:#ffe49b}
 .hero-skin .cashflow-formula .formula-result .negative{color:#ffaaa9}
 .player-tile .tile-pay{position:relative;margin-top:12px}
+.tile-assets{position:relative;margin-top:12px;padding:10px 12px;border:1px solid #dfe3f0;border-radius:10px;background:#f6f8fc;color:#25334f}
+.tile-assets-head,.tile-assets li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tile-assets-head h3{margin:0;font-size:14px}
+.tile-assets ul{margin:6px 0 0;padding:0;list-style:none}
+.tile-assets li{padding:8px 0;border-top:1px solid #dfe3f0}
+.tile-assets li:last-child{padding-bottom:0}
+.tile-asset-info{min-width:0;overflow-wrap:anywhere}
+.tile-asset-info strong,.tile-assets small{display:block}
+.tile-asset-info strong{font-size:14px}
+.tile-assets small{margin-top:3px;color:#50627b;line-height:1.45}
+.tile-assets button{flex:none;min-height:36px;padding:5px 9px;font-size:13px}
+.tile-assets button:focus-visible{outline:2px solid #4266a6;outline-offset:2px}
+.hero-skin .tile-assets{background:#111e35;color:#f0f5ff;border-color:#41516b}
+.hero-skin .tile-assets li{border-color:#41516b}
+.hero-skin .tile-assets small{color:#c5d4eb}
+.hero-skin .tile-assets button:focus-visible{outline-color:#b7d0ff}
 .player-menu-identity{display:flex;align-items:center;gap:15px;padding:14px;border-radius:13px;background:var(--role-light);border-left:4px solid var(--role);margin-bottom:16px}
 .player-menu-identity .cyber-avatar{width:66px;height:66px;flex:none}
 .player-menu-identity strong,.player-menu-identity small{display:block}
@@ -478,6 +494,35 @@ function renderQuickbar(){
       ${professions.some(t=>t.photo&&!state.players.some(p=>p.job===t.name))?'<button type="button" onclick="addPhotoPlayers()">加入实物卡玩家</button>':''}
     </div>`;
 }
+function playerAssets(p){
+  const playerId=esc(p.id),playerName=esc(p.name);
+  return `<section class="tile-assets" aria-label="${playerName}的投资资产">
+    <div class="tile-assets-head">
+      <h3>投资资产 · ${p.assets.length} 项</h3>
+      <button type="button" class="alt" data-player-id="${playerId}" onclick="openAssetTrade(this.dataset)" aria-haspopup="dialog" aria-label="为${playerName}买入资产">买入</button>
+    </div>
+    ${p.assets.length?`<ul>${p.assets.map(a=>{
+      const name=esc(a.name);
+      const cost=a.qty>0?`${a.qty.toLocaleString('zh-CN')} 股 · 每股成本 ${money(a.cost/a.qty)}`:`账面成本 ${money(a.cost)}`;
+      return `<li>
+        <div class="tile-asset-info">
+          <strong>${name}</strong>
+          <small>${esc(a.type)}${a.symbol?' · '+esc(a.symbol):''} · ${cost}</small>
+          <small>月现金流 ${money(a.flow)}${a.debt?' · 贷款 '+money(a.debt):''}</small>
+        </div>
+        <button type="button" class="alt" data-player-id="${playerId}" data-asset-id="${esc(a.id)}" onclick="openAssetTrade(this.dataset)" aria-haspopup="dialog" aria-label="出售${playerName}的${name}">出售</button>
+      </li>`;
+    }).join('')}</ul>`:'<small>暂无投资资产</small>'}
+  </section>`;
+}
+function openAssetTrade({playerId,assetId}){
+  const p=state.players.find(account=>account.id===playerId);
+  if(!p)return toast('找不到这位玩家，请重新选择。');
+  if(assetId!==undefined&&!p.assets.some(a=>a.id===assetId))return toast('这笔资产已不存在。');
+  selectPlayer(p.id);
+  if(assetId===undefined)assetForm();
+  else sellForm(assetId);
+}
 function renderTabletop(){$('#tabletop').innerHTML=`<div class="tabletop-head"><div><h2>全桌资金一览</h2><small>点卡片办理业务；到薪水日时结算月现金流</small></div></div><div class="player-grid">${state.players.map(p=>{let c=calc(p),hero=avatarChoice(p),style=hero.style==='rat'?hero:ROLE_STYLE[roleOf(p)];return `<article style="--role:${style.color};--role-light:${style.light}" class="player-tile ${isCharacterStyle(hero.style)?'hero-skin':hero.style==='rat'?'rat-skin':''} ${p.id===state.active?'active':''}">${isCharacterStyle(hero.style)?`<img class="hero-backdrop" src="${hero.splash}" alt="" loading="lazy">`:''}<button class="tile-select" data-player-id="${esc(p.id)}" onclick="playerMenu(this.dataset.playerId)" title="打开操作菜单" aria-haspopup="dialog"><div class="role-head"><div class="role-avatar">${avatarSVG(p)}</div><div class="tile-name"><span>${esc(p.name)}</span><small>${esc(p.job)}${(isCharacterStyle(hero.style)||hero.style==='rat')?' · '+esc(hero.name):''}</small></div></div><small>手头现金</small><strong class="tile-cash">${money(p.cash)}</strong><div class="tile-metrics cashflow-formula">
   <div class="formula-term"><span>工资收入</span><b>${money(p.salary)}</b></div>
   <span class="formula-sign" aria-label="加">+</span>
@@ -486,7 +531,7 @@ function renderTabletop(){$('#tabletop').innerHTML=`<div class="tabletop-head"><
   <div class="formula-term"><span>总支出</span><b>${money(c.expenses)}</b></div>
   <span class="formula-sign" aria-label="等于">=</span>
   <div class="formula-term formula-result"><span>月现金流</span><b class="${c.flow<0?'negative':''}">${money(c.flow)}</b></div>
-</div></button><button type="button" class="tile-pay" data-player-id="${esc(p.id)}" onclick="payday(this.dataset.playerId)" aria-haspopup="dialog">${c.flow<0?'支付月现金流':c.flow===0?'结算月现金流':'领取月现金流'} · ${money(Math.abs(c.flow))}</button>${ratProgress(p,c)}</article>`}).join('')}</div>`}
+</div></button><button type="button" class="tile-pay" data-player-id="${esc(p.id)}" onclick="payday(this.dataset.playerId)" aria-haspopup="dialog">${c.flow<0?'支付月现金流':c.flow===0?'结算月现金流':'领取月现金流'} · ${money(Math.abs(c.flow))}</button>${ratProgress(p,c)}${playerAssets(p)}</article>`}).join('')}</div>`}
 function transferQuote(fromId,toId,amount){let from=state.players.find(p=>p.id===fromId),to=state.players.find(p=>p.id===toId);if(!from||!to)throw Error('请选择付款和收款玩家');if(from.id===to.id)throw Error('付款和收款不能是同一位玩家');if(!Number.isFinite(amount)||amount<=0||amount>1e12||Math.abs(amount*100-Math.round(amount*100))>0.0001)throw Error('请输入大于 0 的金额，最多两位小数');let cents=Math.round(amount*100);if(Math.round(from.cash*100)<cents)throw Error('付款玩家现金不足，请先借款或调整金额');return{from,to,amount:cents/100,fromAfter:(Math.round(from.cash*100)-cents)/100,toAfter:(Math.round(to.cash*100)+cents)/100}}
 function transferPreview(fromId){let f=$('#form').elements;try{let q=transferQuote(fromId,f.to.value,Number(f.amount.value));$('#transferPreview').innerHTML=`<strong>${esc(q.from.name)} 支付给 ${esc(q.to.name)} ${money(q.amount)}</strong>${row(q.from.name+' 转账后现金',q.fromAfter)}${row(q.to.name+' 转账后现金',q.toAfter)}`}catch(e){$('#transferPreview').textContent=e.message}}
 function transferForm(){if(state.players.length<2)return toast('至少需要两位玩家才能转账');let from=player()||state.players[0],to=state.players.find(p=>p.id!==from.id);const options=id=>state.players.filter(p=>p.id!==from.id).map(p=>`<option value="${esc(p.id)}" ${p.id===id?'selected':''}>${esc(p.name)} · ${esc(p.job)} · 现金 ${money(p.cash)}</option>`).join('');open('玩家转账 / 消息买卖',`<label>付款玩家<input value="${esc(from.name)} · ${esc(from.job)}" readonly></label><label>收款玩家<select name="to">${options(to.id)}</select></label>${input('amount','转账金额',0,'min="0.01" step="0.01"')}<label>原因 / 消息名称<input name="note" required maxlength="100" placeholder="例如 购买 MYT4U 股票消息，消息费"></label><div id="transferPreview" class="notice" aria-live="polite"></div><p class="muted">确认后同时扣款和收款，全桌流水记录双方与原因。这笔是玩家之间的一次性现金转账；机会卡对应的资产购买仍需单独录入。是否允许转让消息，以你们的实物卡为准。</p>`,d=>{let q=transferQuote(from.id,d.get('to'),num(d,'amount')),note=txt(d,'note');commit('玩家转账：'+q.from.name+' 支付给 '+q.to.name+' '+money(q.amount)+' · '+note,()=>{q.from.cash=q.fromAfter;q.to.cash=q.toAfter})});$('#form').oninput=()=>transferPreview(from.id);$('#form').onchange=()=>transferPreview(from.id);transferPreview(from.id)}
