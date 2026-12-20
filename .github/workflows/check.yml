@@ -11,5 +11,6 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/static-audio.cjs
+      - run: node --test tests/fast-track.cjs
       - run: node --check assets/static-audio.js
       - run: node --check assets/legacy-data.js

@@ -38,8 +38,8 @@ function cancelDictation() {
   recognition.abort();
 }
 
-function enableVoiceInputs(root) {
-  for (const field of root.querySelectorAll('input:not([type]), input[type="text"], input[type="search"], input[type="number"], textarea')) {
+function enableVoiceInputs(root, scope = root) {
+  for (const field of scope.querySelectorAll('input:not([type]), input[type="text"], input[type="search"], input[type="number"], textarea')) {
     if (field.readOnly || field.disabled) continue;
     const label = field.closest('label');
     const wrapper = document.createElement('div');

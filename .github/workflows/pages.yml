@@ -22,6 +22,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/static-audio.cjs
+      - run: node --test tests/fast-track.cjs
       - name: Prepare website files only
         run: |
           mkdir -p public/assets
